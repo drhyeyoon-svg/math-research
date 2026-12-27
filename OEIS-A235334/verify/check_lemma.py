@@ -67,8 +67,16 @@ if __name__ == "__main__":
         assert box_integral_identity(m)
         print("box integral identity holds for m =", m)
 
-    assert constant(4, sp.Rational(1, 2)) == sp.Rational(1, 256)
-    print("C_4(1/2) = 1/256")
+    # the four constants C_m(alpha) used in the proof, as exact rationals
+    exact = {
+        (4, sp.Rational(1, 2)): sp.Rational(1, 256),
+        (3, sp.Rational(-1, 2)): sp.Rational(3, 16),
+        (2, sp.Rational(-3, 2)): sp.Rational(3, 2),
+        (1, sp.Rational(-5, 2)): sp.Integer(1),
+    }
+    for (m, alpha), value in exact.items():
+        assert constant(m, alpha) == value, (m, alpha, constant(m, alpha))
+        print("C_%d(%s) = %s (exact)" % (m, alpha, value))
 
     for m, alpha in [(4, mpf(1) / 2), (3, -mpf(1) / 2), (2, -mpf(3) / 2)]:
         signs, worst = lemma_random_test(m, alpha)

@@ -1,6 +1,8 @@
 // For every t in [1,T]: factor A=2t^2-1, B=2t^2+1 by sieving, then test
 // P(n): for all d | n=AB, d + n/d is a perfect square.  Reports every t with P(n),
 // flags those where A or B is composite, and counts "near misses".
+// Only squarefree n are tested (a term n > 3 of A235334 is squarefree by the known
+// reduction), so the near-miss counts refer to squarefree n only.
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdint.h>
@@ -61,7 +63,7 @@ int main(int argc,char**argv){
   long cnt_primepass_comp=0, single=0, multi=0;
   for(long t=1;t<=T;t++){
     fac_t A=fa[t], B=fb[t];
-    if(A.ovf||B.ovf){ printf("OVERFLOW t=%ld\n",t); continue; }
+    if(A.ovf||B.ovf){ fprintf(stderr,"factor table overflow at t=%ld; raise MAXF\n",t); return 2; }
     u64 Ap[MAXF+1], Bp[MAXF+1]; int Ak=A.k, Bk=B.k;
     for(int i=0;i<Ak;i++) Ap[i]=A.p[i]; for(int i=0;i<Bk;i++) Bp[i]=B.p[i];
     if(ra[t]>1) Ap[Ak++]=ra[t];
@@ -74,7 +76,7 @@ int main(int argc,char**argv){
     u128 n=(u128)Av*Bv;
     if(k>2){ int found=0; u64 dd=0;
       for(unsigned m=1;m<(1u<<k)-1;m++){ u128 d=1; for(int i=0;i<k;i++) if(m>>i&1) d*=pr[i];
-        if(d*d>n) continue; if(d==Av) continue;
+        if(d>n/d) continue; if(d==Av) continue;  // d>n/d, not d*d>n: d*d can exceed 128 bits
         if(issq(d+n/d)){ found++; dd=(u64)d; } }
       if(found){ single++; printf("PAIR t=%ld k=%d pairs=%d e.g. d=%llu\n",t,k,found,(unsigned long long)dd); if(found>=2) multi++; }
     }

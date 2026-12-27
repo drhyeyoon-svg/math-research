@@ -1,10 +1,13 @@
-"""End-to-end random test of inequality (2) in omega5-proof-en.md:
+"""Random test of the analytic part of inequality (2) in omega5-proof-en.md:
 
     |det Z| <= Delta(a^2) * Delta(b^2) / (256 * n^4 * sqrt(prod a_i b_i)),
     Z_ij = sqrt(a_i b_j + n / (a_i b_j)),
 
 for random increasing positive integers a, b and real n >= a_4 b_4, and that det Z != 0.
-(Integrality of Z is not needed for the inequality itself.)  Requires: mpmath.
+
+Scope: n is a random real number here, so Z is not an integer matrix.  The test covers the
+upper bound and the non-vanishing only.  The lower bound 1 <= |det Z|, which in the proof
+comes from Z having integer entries under P(n), is not tested.  Requires: mpmath.
 """
 import random
 

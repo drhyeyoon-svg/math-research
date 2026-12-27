@@ -1,4 +1,4 @@
-# Integers all of whose divisor-pair sums are squares have at most five distinct prime factors
+# Positive integers all of whose divisor-pair sums are squares have at most five distinct prime factors
 
 OEIS A235334 · candidate proof for independent review · 27 December 2026
 
@@ -161,17 +161,30 @@ a contradiction. Hence $\omega(n)\le 5$. $\square$
   excludes six or more. For the twin-prime products that make up all known terms $n>3$,
   $\omega(n)=2$.
 - The contradiction in Section 3 does not even need the factor $256^{11}$.
-- The determinant method is a classical tool in Diophantine problems; what is put forward
-  here is its application to A235334 and the resulting absolute bound.
+- The determinant lemma of Section 1 is not claimed as new. For exponents $r\ge0$ outside
+  $\{0,1,\dots,m-2\}$ and positive increasing sequences, T. Jain, *Hadamard powers of some
+  positive matrices* ([arXiv:1803.06803](https://arxiv.org/abs/1803.06803), Theorem 2.4),
+  shows that every minor of $[(1+x_iy_j)^r]$ is nonzero with a fixed sign; this contains the
+  non-vanishing for $(m,\alpha)=(4,\tfrac12)$. Closed formulas for determinants of this type
+  divided by $\Delta(x)\Delta(y)$ appear in A. Yu. Orlov, *New solvable matrix integrals*
+  ([arXiv:nlin/0209063](https://arxiv.org/abs/nlin/0209063), eqs. (46)–(48)); we have not
+  derived the constant $\tfrac1{256}$ from them. For Vandermonde-type integral identities in
+  general see P. J. Forrester and S. O. Warnaar, *The importance of the Selberg integral*,
+  Bull. Amer. Math. Soc. 45 (2008) ([arXiv:0710.3981](https://arxiv.org/abs/0710.3981)).
+  None of these concerns A235334. What is put forward here is the application to divisor
+  pairs and the combination of two configurations that gives the absolute bound 5.
 
 ## 5. What was checked
 
 See `verify/`:
 
-- `check_lemma.py`: the box-integral identity for $m=3,4$ (symbolic); the constants $C_m(\alpha)$;
+- `check_lemma.py`: the box-integral identity for $m=3,4$ (symbolic); the four constants
+  $C_m(\alpha)$ as exact rationals ($\tfrac1{256},\tfrac3{16},\tfrac32,1$);
   random high-precision tests that $D_m$ keeps one sign, never vanishes, and satisfies (1);
   the exponent bookkeeping of $X^5Y^6/Q^{44}$ (symbolic).
-- `check_inequality.py`: an end-to-end random test of inequality (2).
+- `check_inequality.py`: a random test of the upper bound in (2) and of $\det Z\ne0$, with
+  real $n$. It does not test the lower bound $1\le|\det Z|$, which rests on the entries of
+  $Z$ being integers.
 
 These checks support the argument; the proof itself is the text above.
 

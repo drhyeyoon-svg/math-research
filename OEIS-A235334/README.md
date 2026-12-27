@@ -27,14 +27,22 @@ factors: $\omega(n)\le 5$.
   problem, the earlier write-ups listed below, and the web, and found no absolute bound on
   $\omega(n)$ and no determinant argument for this sequence. That search cannot cover
   unindexed or unpublished work. If this is known, please open an issue.
-- The determinant method itself is classical; only its application here is put forward.
+- The determinant lemma itself is not claimed as new. Non-vanishing and sign of
+  $\det[(1+x_iy_j)^r]$ are in T. Jain, *Hadamard powers of some positive matrices*
+  ([arXiv:1803.06803](https://arxiv.org/abs/1803.06803), Theorem 2.4); related closed formulas
+  are in A. Yu. Orlov ([arXiv:nlin/0209063](https://arxiv.org/abs/nlin/0209063), eqs. (46)–(48))
+  and Forrester–Warnaar ([arXiv:0710.3981](https://arxiv.org/abs/0710.3981)). None of these
+  concerns A235334. What is put forward is the application to divisor pairs and the
+  combination of two configurations that gives the absolute bound 5.
 
 ### How it was produced (AI disclosure)
 
-The proof was generated with ChatGPT (OpenAI). It was then checked independently with Claude
-(Anthropic): every step was re-derived, and the scripts in [`verify/`](verify) were written and
-run for that check. The repository owner directed the work. No human expert has reviewed it
-yet. Corrections are welcome via GitHub Issues.
+The proof was generated with ChatGPT (OpenAI). It was then checked with a second AI system,
+Claude (Anthropic), which re-derived the steps and wrote and ran the scripts in
+[`verify/`](verify); ChatGPT in turn reviewed this repository. A check by AI systems is not
+an independent expert review, and both systems can share blind spots. The repository owner
+directed the work. No human expert has reviewed it yet. Corrections are welcome via GitHub
+Issues.
 
 ## Computation
 
@@ -54,8 +62,13 @@ to other contributors of the Left to Solve project, in particular GitHub user **
   — the families $t=u\,p^e$.
 - [QuarticCountingBound.md](https://github.com/marbin2050/open-math-agents/blob/5a6c4cecc4e185909a35d894ee5684c6d181258b/research/QuarticCountingBound.md),
   [QuarticTwinScaleBound.md](https://github.com/marbin2050/open-math-agents/blob/59550612c2b65212a32e081b8f52a1d8900eb37a/research/QuarticTwinScaleBound.md)
-  — counting bounds, and "at most two prime factors in each quadratic factor" outside an
-  exceptional set.
+  — counting bounds, and "at most two prime factors in each quadratic factor" for all but
+  $O_\varepsilon(T^{2/3+\varepsilon})$ of the valid $t\le T$.
+- [QuarticTernaryDivisors.md](https://github.com/marbin2050/open-math-agents/blob/59550612c2b65212a32e081b8f52a1d8900eb37a/research/QuarticTernaryDivisors.md)
+  — restrictions on the prime factors modulo powers of 3; in particular at most three prime
+  occurrences are not $\equiv1\pmod{81}$ (a local count, not a bound on $\omega(n)$).
+- [QuarticSmallPrimeDivisor.md](https://github.com/marbin2050/open-math-agents/blob/59550612c2b65212a32e081b8f52a1d8900eb37a/research/QuarticSmallPrimeDivisor.md)
+  — the terms with a prime factor below 163 are exactly 3, 323 and 5183.
 
 The bound here is of a different kind from the last item: it has no exceptional set, but it is
 much weaker (five instead of the conjectured two).
@@ -65,9 +78,9 @@ much weaker (five instead of the conjectured two).
 | Path | Content |
 |---|---|
 | `omega5-proof-en.md` | Proof of $\omega(n)\le5$, English |
-| `omega5-proof-ko.md` | Same proof, Korean original |
-| `verify/check_lemma.py` | Symbolic and high-precision checks of the determinant lemma and the exponent arithmetic |
-| `verify/check_inequality.py` | End-to-end random test of the key inequality |
+| `omega5-proof-ko.md` | Same proof, Korean (the original text, with the remarks section updated) |
+| `verify/check_lemma.py` | Symbolic and high-precision checks of the determinant lemma, its constants and the exponent arithmetic |
+| `verify/check_inequality.py` | Random test of the upper bound in the key inequality and of $\det Z\ne0$ (the integrality step is not tested) |
 | `computation/a235334_check.c` | Exhaustive check for $t\le10^7$ |
 | `computation/RESULTS.md` | What that check found |
 | `LICENSE.md` | Licences for text and code |
@@ -79,5 +92,5 @@ Run the checks with `pip install sympy mpmath`, then
 
 **한국어 요약.** OEIS A235334(모든 약수쌍의 합이 제곱수인 정수)에 대해, 그런 정수의 서로 다른
 소인수는 많아야 5개라는 부분 결과의 증명 후보와 검산 자료입니다. 원래 추측(쌍둥이 소수의 곱)은
-여전히 미해결입니다. 증명은 ChatGPT로 도출하고 Claude로 독립 검증했으며, 전문가 검토와 Lean
-검증은 아직 받지 않았습니다. 오류나 선행 연구를 아시면 Issue로 알려 주세요.
+여전히 미해결입니다. 증명은 ChatGPT로 도출하고 Claude로 다시 검산했으며(AI끼리의 검산이며 전문가의 독립 검토가 아님),
+전문가 검토와 Lean 검증은 아직 받지 않았습니다. 오류나 선행 연구를 아시면 Issue로 알려 주세요.
