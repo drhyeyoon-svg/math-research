@@ -1,5 +1,7 @@
 # OEIS A235334 — notes and a bound on the number of prime factors
 
+[![DOI](https://zenodo.org/badge/github/1513746203.svg)](https://doi.org/10.5281/zenodo.25691905)
+
 [OEIS A235334](https://oeis.org/A235334) lists the numbers $n$ such that $a+b$ is a perfect
 square for every pair of positive integers with $ab=n$. Call this property $P(n)$. The OEIS
 entry conjectures that every term $n>3$ is a product of twin primes. The conjecture is open;
@@ -52,6 +54,15 @@ Claude (Anthropic), which re-derived the steps and wrote and ran the scripts in
 an independent expert review, and both systems can share blind spots. The repository owner
 directed the work. No human expert has reviewed it yet. Corrections are welcome via GitHub
 Issues.
+
+## How to cite
+
+Hyeyoon Jang, *OEIS A235334: integers all of whose divisor-pair sums are squares have at most
+five distinct prime factors (proof candidate)*, version 0.1.1, Zenodo, 2026.
+[https://doi.org/10.5281/zenodo.25691906](https://doi.org/10.5281/zenodo.25691906)
+
+- This version (v0.1.1): DOI `10.5281/zenodo.25691906`
+- All versions (always resolves to the latest): DOI `10.5281/zenodo.25691905`
 
 ## Computation
 
