@@ -18,6 +18,10 @@ On 28 December 2026, the [problem page](https://lefttosolve.com/p/oeis-a235334) 
 as open. Unpublished or unindexed work may exist. The argument does not use the
 quartic lemmas R2.H1 and R2.H2 of the existing reduction. If you find an error or earlier work, please open an issue.
 
+**How to cite the full proof candidate (v0.2.0).** Hyeyoon Jang, *OEIS A235334: A proof candidate that every term
+n > 3 is a product of twin primes*, version 0.2.0, Zenodo, 2026.
+[https://doi.org/10.5281/zenodo.25694259](https://doi.org/10.5281/zenodo.25694259)
+
 - [LaTeX source](A235334-elementary-review-en.tex) — run pdfLaTeX twice.
 - [Changes and review guide in Korean](A235334-changes-KO.md)
 - [Selected checks](verify_elementary.py) — run `python3 verify_elementary.py` with SymPy installed.
@@ -78,7 +82,8 @@ Hyeyoon Jang, *OEIS A235334: integers all of whose divisor-pair sums are squares
 five distinct prime factors (proof candidate)*, version 0.1.1, Zenodo, 2026.
 [https://doi.org/10.5281/zenodo.25691906](https://doi.org/10.5281/zenodo.25691906)
 
-- This version (v0.1.1): DOI `10.5281/zenodo.25691906`
+- Earlier partial result (v0.1.1): DOI `10.5281/zenodo.25691906`
+- Full proof candidate (v0.2.0): DOI `10.5281/zenodo.25694259`
 - All versions (always resolves to the latest): DOI `10.5281/zenodo.25691905`
 
 ## Computation
