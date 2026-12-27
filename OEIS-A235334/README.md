@@ -13,9 +13,9 @@ and uses an algebraic determinant estimate in Appendix A. It does not address in
 Hyeyoon Jang directed the work. ChatGPT generated the draft and Claude checked the mathematical argument.
 AI checks cannot replace independent expert review. The manuscript awaits peer review and Lean verification.
 
-**Status.** Treat this as a claim awaiting review, not as an established theorem. No priority claim is made:
-the [problem page](https://lefttosolve.com/p/oeis-a235334) listed no verified solution when this was posted
-(28 December 2026), but unpublished or unindexed work cannot be ruled out. The argument does not use the
+**Status.** This proof candidate awaits independent review. No priority claim is made.
+On 28 December 2026, the [problem page](https://lefttosolve.com/p/oeis-a235334) listed A235334
+as open. Unpublished or unindexed work may exist. The argument does not use the
 quartic lemmas R2.H1 and R2.H2 of the existing reduction. If you find an error or earlier work, please open an issue.
 
 - [LaTeX source](A235334-elementary-review-en.tex) — run pdfLaTeX twice.
