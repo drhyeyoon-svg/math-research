@@ -31,7 +31,7 @@
 \newcommand{\sect}[2]{\par\addvspace{9pt}\pdfbookmark[1]{#1. #2}{sec#1}%
   {\large\sffamily\bfseries\color{ink}#1.\quad #2\par}\nobreak\vspace{1pt}}
 \newcommand{\runin}[1]{\textcolor{accent}{\textsf{\textbf{#1}}}\enspace}
-\newcommand{\bibitemline}[2]{\par\begingroup\small\hangindent=2em\hangafter=1%
+\newcommand{\bibitemline}[2]{\par\begingroup\small\raggedright\hangindent=2em\hangafter=1%
  \makebox[2em][l]{\textcolor{accent}{\textsf{[#1]}}}#2\par\endgroup}
 \newcommand{\finishproofmark}{\hfill\ensuremath{\square}}
 \raggedbottom
@@ -231,18 +231,19 @@ The proof excludes six or more distinct prime factors. Whether a term
 with exactly five exists is left open. All known terms \(n>3\) are products
 of twin primes and have \(\omega(n)=2\).
 
-\runin{Earlier work on the sequence.}For \(n>3\), property \(P(n)\) forces
-\(n=4t^4-1=(2t^2-1)(2t^2+1)\) for some \(t\ge2\), and \(n\) is squarefree. This
-reduction is due to contributors of the Left to Solve project [2]; the
-squarefreeness is the Lean theorem \texttt{squarefree\_of\_factor\_sums} in
-reduction R2 by the GitHub user marbin2050 [3]. The same author shows that for
-every \(\varepsilon>0\), all but \(O_\varepsilon(T^{2/3+\varepsilon})\) of the valid
-\(t\le T\) have at most two prime factors in each of \(2t^2-1\) and \(2t^2+1\)
-[4, Section 5], and that for \(3\mid t\) at most three prime factors of \(n\),
-counted with multiplicity, are not congruent to \(1\) modulo \(81\) [5]. We did not find an
-absolute bound on \(\omega(n)\) in these sources. The theorem above has no
-exceptional set, but it is much weaker than the conjectured value two; it does
-not use the reduction.
+\runin{Earlier work on the sequence.}For \(n>3\), \(P(n)\) implies that \(n\)
+is squarefree and \(n=4t^4-1\) for some integer \(t\ge2\). Both facts appear
+in the Lean reduction R2 by marbin2050 [3] as
+\texttt{squarefree\_of\_factor\_sums} and \texttt{normalize}, respectively.
+Call an integer \(t\ge2\) valid if \(P(4t^4-1)\) holds.
+Let \(\Omega\) count prime factors with multiplicity.
+For every \(\varepsilon>0\), all but \(O_\varepsilon(T^{2/3+\varepsilon})\)
+valid \(t\le T\) satisfy both \(\Omega(2t^2-1)\le2\) and
+\(\Omega(2t^2+1)\le2\) [4, Section~5].
+For every valid \(t\) divisible by \(3\), at most three prime factors of
+\(4t^4-1\), counted with multiplicity, are incongruent to \(1\) modulo \(81\) [5].
+We found no uniform bound on \(\omega(n)\) in these sources.
+Our bound holds without exceptions and does not use R2.
 
 \runin{Related work on the lemma.}We make no claim of novelty for the determinant lemma.
 For strictly increasing positive sequences and
@@ -251,10 +252,9 @@ all minors of \([(1+x_i y_j)^r]\) are nonzero. Minors of the same size
 have the same sign, which may vary with their size. This includes the
 non-vanishing needed for \(m=4,\ r=1/2\) in Section~2.
 
-Orlov [7, equations (46)--(48)] gives related formulas for determinants
-divided by \(\Delta(x)\Delta(y)\). The factor \(1/256\) here is obtained
-by the induction in Section~1. We have not derived it from Orlov's formulas.
-For Vandermonde integral identities see
+In Orlov [7, equations (46)--(48)], setting \(n=4\) and \(a=5/2\)
+gives \(c_4=-256\), so \(1/|c_4|=1/256\). Section~1 derives the
+bound independently. For the Vandermonde integral, see
 Forrester and Warnaar [8, equations (2.24)--(2.25)].
 These references concern the underlying identities. The proposed
 application to A235334 combines two arrangements of divisor pairs.
@@ -270,8 +270,9 @@ precision for \(m=2,3,4\).
 
 \runin{\texttt{verify/check\_inequality.py}}For real \(n\) the script
 samples the upper bound in~\eqref{eq:integer} and checks \(\det Z\ne0\).
-The script does not test the lower bound \(1\le|\det Z|\); in the proof that
-bound comes from the entries of \(Z\) being integers.
+The script does not test the lower bound \(1\le|\det Z|\).
+It follows because \(P(n)\) makes every entry of \(Z\) an integer
+and~\eqref{eq:lemma} gives \(\det Z\ne 0\).
 
 \runin{Disclosure.}ChatGPT generated the proof under the author's direction.
 Claude, a second AI system, re-derived the steps and wrote the scripts. A check
@@ -279,7 +280,7 @@ by AI systems is not an independent expert review. The scripts support the
 written argument. The theorem does not rely on any finite enumeration of terms.
 
 \sect{6}{References}
-\bibitemline{1}{OEIS Foundation Inc., \href{https://oeis.org/A235334}{Entry A235334}, The On-Line Encyclopedia of Integer Sequences, \url{https://oeis.org/A235334}.}
+\bibitemline{1}{OEIS Foundation Inc. (2026), \href{https://oeis.org/A235334}{Entry A235334} in The On-Line Encyclopedia of Integer Sequences, \url{https://oeis.org/A235334}.}
 \bibitemline{2}{Left to Solve, \href{https://lefttosolve.com/p/oeis-a235334}{problem page for OEIS A235334}, \url{https://lefttosolve.com/p/oeis-a235334}.}
 \bibitemline{3}{marbin2050, reduction R2 for A235334, Lean file \texttt{reductions/oeis-a235334.R2.lean},
 \href{https://github.com/lefttosolve2/open-math-agents/pull/116707}{pull request 116707, \texttt{lefttosolve2/open-math-agents}}, November 2026.}
@@ -288,10 +289,10 @@ written argument. The theorem does not rely on any finite enumeration of terms.
 \texttt{marbin2050/open-math-agents}, commit \texttt{5955061}), 2026.}
 \bibitemline{5}{marbin2050, \href{https://github.com/marbin2050/open-math-agents/blob/59550612c2b65212a32e081b8f52a1d8900eb37a/research/QuarticTernaryDivisors.md}{\textit{Product restrictions in the ternary branch of A235334}}
 (file \texttt{QuarticTernaryDivisors.md}, same folder, repository and commit), 2026.}
-\bibitemline{6}{T. Jain, \textit{Hadamard powers of some positive matrices}, 2018.
+\bibitemline{6}{T. Jain, \textit{Hadamard powers of some positive matrices}, Linear Algebra Appl. \textbf{528} (2017), 147--158.
 \href{https://arxiv.org/abs/1803.06803}{arXiv:1803.06803}.}
-\bibitemline{7}{A. Yu. Orlov, \textit{New solvable matrix integrals}, 2002.
-\href{https://arxiv.org/abs/nlin/0209063}{arXiv:nlin/0209063}.}
+\bibitemline{7}{A. Yu. Orlov, \textit{New solvable matrix integrals}, 2002, revised 2003.
+\href{https://arxiv.org/abs/nlin/0209063v4}{arXiv:nlin/0209063v4}.}
 \bibitemline{8}{P. J. Forrester and S. O. Warnaar, \textit{The importance of the Selberg integral},
 Bull. Amer. Math. Soc. \textbf{45} (2008), 489--534.
 \href{https://arxiv.org/abs/0710.3981}{arXiv:0710.3981}.}

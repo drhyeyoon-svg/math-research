@@ -14,7 +14,8 @@ behind it.
 factors: $\omega(n)\le 5$.
 
 - Proof: [`omega5-proof-en.pdf`](omega5-proof-en.pdf) (English, typeset; the reference
-  version), [`omega5-proof-en.md`](omega5-proof-en.md) (the same in Markdown),
+  version 0.1.1), [`omega5-proof-en.md`](omega5-proof-en.md) (reading copy with the same
+  theorem and proof; the PDF has additional notes on earlier work and AI assistance),
   [`omega5-proof-ko.md`](omega5-proof-ko.md) (Korean original).
 - Only $P(n)$ is used. No oddness, squarefreeness or special shape of $n$ is assumed.
 - Method: for suitable divisors, the $4\times4$ matrix of the integer square roots
@@ -31,11 +32,15 @@ factors: $\omega(n)\le 5$.
   problem, the earlier write-ups listed below, and the web, and found no absolute bound on
   $\omega(n)$ and no determinant argument for this sequence. That search cannot cover
   unindexed or unpublished work. If this is known, please open an issue.
-- The determinant lemma itself is not claimed as new. Non-vanishing and sign of
-  $\det[(1+x_iy_j)^r]$ are in T. Jain, *Hadamard powers of some positive matrices*
-  ([arXiv:1803.06803](https://arxiv.org/abs/1803.06803), Theorem 2.4); related closed formulas
-  are in A. Yu. Orlov ([arXiv:nlin/0209063](https://arxiv.org/abs/nlin/0209063), eqs. (46)–(48))
-  and Forrester–Warnaar ([arXiv:0710.3981](https://arxiv.org/abs/0710.3981)). None of these
+- The determinant lemma itself is not claimed as new. For the strictly increasing positive
+  sequences used in Section 2, Theorem 2.4 of T. Jain, *Hadamard powers of some positive
+  matrices* (Linear Algebra Appl. 528 (2017); [arXiv:1803.06803](https://arxiv.org/abs/1803.06803)),
+  gives non-vanishing and the sign rule for minors of each fixed size at exponent 1/2.
+  A. Yu. Orlov ([arXiv:nlin/0209063v4](https://arxiv.org/abs/nlin/0209063v4), eqs. (46)–(48))
+  gives a related normalized determinant formula whose constant for $n=4$, $a=5/2$ is
+  $c_4=-256$, matching the factor $1/256$ here. Forrester–Warnaar
+  ([arXiv:0710.3981](https://arxiv.org/abs/0710.3981), eqs. (2.24)–(2.25)) discuss the
+  Vandermonde integral. None of these
   concerns A235334. What is put forward is the application to divisor pairs and the
   combination of two configurations that gives the absolute bound 5.
 
@@ -50,18 +55,21 @@ Issues.
 
 ## Computation
 
-[`computation/`](computation) contains an exhaustive check of $P(4t^4-1)$ for all
-$t\le 10^7$ (every $n>3$ with $P(n)$ has the form $4t^4-1$; see the earlier work below).
-No term with a composite factor $2t^2\pm1$ was found. This is a finite check, not a proof.
+[`computation/`](computation): for every integer $1\le t\le 10^7$, the program factors
+$2t^2-1$ and $2t^2+1$. It tests $P(4t^4-1)$ on the squarefree cases; the squarefreeness
+theorem in R2 (see below) rules out the remaining cases, and every $n>3$ with $P(n)$ has the
+form $4t^4-1$. No term with a composite factor $2t^2\pm1$ was found. This is a finite check,
+not a proof.
 
 ## Earlier work this builds on
 
 The reduction $n=4t^4-1=(2t^2-1)(2t^2+1)$ and most structural results on this problem are due
 to other contributors of the Left to Solve project, in particular GitHub user **marbin2050**:
 
-- [Reduction R2, pull request #116707](https://github.com/lefttosolve2/open-math-agents/pull/116707) (`reductions/oeis-a235334.R2.lean`) — the
-  reduction to $n=4t^4-1$ with $3\mid t$, $7\nmid n$, and the Lean theorem
-  `squarefree_of_factor_sums`: $n>3$ and $P(n)$ imply that $n$ is squarefree.
+- [Reduction R2, pull request #116707](https://github.com/lefttosolve2/open-math-agents/pull/116707) (`reductions/oeis-a235334.R2.lean`) — for $n>3$ with
+  $P(n)$: the Lean lemma `normalize` ($n=4t^4-1$ for some $t\ge2$) and the Lean theorem
+  `squarefree_of_factor_sums` ($n$ is squarefree). The further conditions $3\mid t$ and
+  $7\nmid n$ are derived there from two auxiliary hypotheses H1 and H2 on quartic equations.
 
 - [QuarticInertUpper.lean](https://github.com/marbin2050/open-math-agents/blob/574960910dcb74c625b820d90a1f16e58e164ab9/research/QuarticInertUpper.lean)
   — divisors of $2t^2+1$ via sums of two squares (Lean).
@@ -70,16 +78,19 @@ to other contributors of the Left to Solve project, in particular GitHub user **
   — the families $t=u\,p^e$.
 - [QuarticCountingBound.md](https://github.com/marbin2050/open-math-agents/blob/5a6c4cecc4e185909a35d894ee5684c6d181258b/research/QuarticCountingBound.md),
   [QuarticTwinScaleBound.md](https://github.com/marbin2050/open-math-agents/blob/59550612c2b65212a32e081b8f52a1d8900eb37a/research/QuarticTwinScaleBound.md)
-  — counting bounds, and "at most two prime factors in each quadratic factor" for all but
-  $O_\varepsilon(T^{2/3+\varepsilon})$ of the valid $t\le T$.
+  — counting bounds. Call $t\ge2$ valid if $P(4t^4-1)$ holds. Section 5 of the second file:
+  all but $O_\varepsilon(T^{2/3+\varepsilon})$ valid $t\le T$ satisfy $\Omega(2t^2-1)\le2$ and
+  $\Omega(2t^2+1)\le2$, where $\Omega$ counts prime factors with multiplicity.
 - [QuarticTernaryDivisors.md](https://github.com/marbin2050/open-math-agents/blob/59550612c2b65212a32e081b8f52a1d8900eb37a/research/QuarticTernaryDivisors.md)
-  — restrictions on the prime factors modulo powers of 3; in particular at most three prime
-  occurrences are not $\equiv1\pmod{81}$ (a local count, not a bound on $\omega(n)$).
+  — restrictions on the prime factors modulo powers of 3; in particular, for every valid $t$
+  divisible by 3, at most three prime factors of $4t^4-1$, counted with multiplicity, are
+  not $\equiv1\pmod{81}$ (a local count, not a bound on $\omega(n)$).
 - [QuarticSmallPrimeDivisor.md](https://github.com/marbin2050/open-math-agents/blob/59550612c2b65212a32e081b8f52a1d8900eb37a/research/QuarticSmallPrimeDivisor.md)
   — the terms with a prime factor below 163 are exactly 3, 323 and 5183.
 
-The bound here is of a different kind from the one in QuarticTwinScaleBound.md, Section 5: it
-has no exceptional set, but it is much weaker (five in total instead of two in each factor).
+Outside the exceptional set in Section 5 of QuarticTwinScaleBound.md, each quadratic factor
+has at most two prime factors counted with multiplicity. Our bound gives at most five distinct
+prime factors in total for every term.
 
 ## Files
 

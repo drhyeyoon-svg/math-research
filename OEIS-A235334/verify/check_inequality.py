@@ -6,8 +6,8 @@
 for random increasing positive integers a, b and real n >= a_4 b_4, and that det Z != 0.
 
 Scope: n is a random real number here, so Z is not an integer matrix.  The test covers the
-upper bound and the non-vanishing only.  The lower bound 1 <= |det Z|, which in the proof
-comes from Z having integer entries under P(n), is not tested.  Requires: mpmath.
+upper bound and the non-vanishing only.  The lower bound 1 <= |det Z| is not tested: in the proof
+it follows because P(n) makes every entry of Z an integer and the lemma gives det Z != 0.  Requires: mpmath.
 """
 import random
 

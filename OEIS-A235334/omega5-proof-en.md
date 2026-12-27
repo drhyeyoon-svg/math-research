@@ -1,14 +1,14 @@
 # Positive integers all of whose divisor-pair sums are squares have at most five distinct prime factors
 
-OEIS A235334 · candidate proof for independent review · 27 December 2026
+OEIS A235334 · candidate proof for independent review · first draft 27 December 2026, revised 28 December 2026
 
 > **Status.** This is a proof candidate. It has been re-derived and checked numerically
 > (see `verify/`), but it has **not** been peer reviewed and is **not** formalized in Lean.
 > No priority claim is made. English translation of `omega5-proof-ko.md`.
 >
-> The typeset version [`omega5-proof-en.pdf`](omega5-proof-en.pdf) (source `omega5-proof-en.tex`)
-> is the reference English version. This file is a reading copy for GitHub with the same
-> mathematical content.
+> This reading copy contains the same theorem and proof as the reference PDF
+> [`omega5-proof-en.pdf`](omega5-proof-en.pdf) (version 0.1.1, 28 December 2026; source
+> `omega5-proof-en.tex`). The PDF includes additional notes on earlier work and AI assistance.
 
 **Theorem.** Let $n$ be a positive integer such that
 
@@ -172,8 +172,9 @@ a contradiction. Hence $\omega(n)\le 5$. $\square$
   have the same sign (the sign may differ from one size to another); this contains the
   non-vanishing for $(m,\alpha)=(4,\tfrac12)$. Closed formulas for determinants of this type
   divided by $\Delta(x)\Delta(y)$ appear in A. Yu. Orlov, *New solvable matrix integrals*
-  ([arXiv:nlin/0209063](https://arxiv.org/abs/nlin/0209063), eqs. (46)–(48)); we have not
-  derived the constant $\tfrac1{256}$ from them. For Vandermonde-type integral identities in
+  ([arXiv:nlin/0209063](https://arxiv.org/abs/nlin/0209063), eqs. (46)–(48)); setting $n=4$, $a=\tfrac52$ there gives
+  $c_4=-256$, so $1/|c_4|=\tfrac1{256}$, the same constant. Section 1 derives the bound
+  independently. For Vandermonde-type integral identities in
   general see P. J. Forrester and S. O. Warnaar, *The importance of the Selberg integral*,
   Bull. Amer. Math. Soc. 45 (2008) ([arXiv:0710.3981](https://arxiv.org/abs/0710.3981)).
   None of these concerns A235334. What is put forward here is the application to divisor
@@ -188,8 +189,8 @@ See `verify/`:
   random high-precision tests that $D_m$ keeps one sign, never vanishes, and satisfies (1);
   the exponent bookkeeping of $X^5Y^6/Q^{44}$ (symbolic).
 - `check_inequality.py`: a random test of the upper bound in (2) and of $\det Z\ne0$, with
-  real $n$. It does not test the lower bound $1\le|\det Z|$, which rests on the entries of
-  $Z$ being integers.
+  real $n$. It does not test the lower bound $1\le|\det Z|$. That bound follows because $P(n)$
+  makes every entry of $Z$ an integer and (1) gives $\det Z\ne0$.
 
 These checks support the argument; the proof itself is the text above.
 

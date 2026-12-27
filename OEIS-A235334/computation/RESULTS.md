@@ -18,7 +18,7 @@ gcc -O3 -march=native -o a235334_check a235334_check.c -lm
 | $t\le10^7$ with $P(4t^4-1)$ | 54,756 (this includes $t=1$, $n=3$) |
 | … of which $2t^2-1$ or $2t^2+1$ is composite | **0** |
 | cases where $A$ or $B$ is composite and $p+n/p$ is a square for every *prime* $p\mid n$ | 0 |
-| squarefree $n$ with a composite factor and at least one non-trivial divisor pair whose sum is a square | 362 |
+| squarefree $n$ for which $A$ or $B$ is composite and at least one non-trivial divisor pair has a square sum | 362 |
 | … with at least two such pairs | 3 |
 
 "Non-trivial" excludes the pairs $(1,n)$ and $(A,B)$, whose sums are always squares.
@@ -34,8 +34,9 @@ and agrees: 1, 3, 6, 21, 24, 36, 42, 45, 87, 102, 132, 153, 186, 204, 228, 237, 
 
 - Every term of A235334 with $3<n\le 4\cdot10^{28}-1$ is a product of two twin primes.
   (This uses the known reduction that any $n>3$ with $P(n)$ equals $4t^4-1$ for some $t\ge2$,
-  and that such $n$ is squarefree; both are in reduction R2,
-  [pull request #116707](https://github.com/lefttosolve2/open-math-agents/pull/116707), theorem `squarefree_of_factor_sums`.)
+  and that such $n$ is squarefree; in reduction R2,
+  [pull request #116707](https://github.com/lefttosolve2/open-math-agents/pull/116707), these are the lemma `normalize` and the
+  theorem `squarefree_of_factor_sums`, respectively.)
 - It is a finite verification. It proves nothing beyond the stated range.
 - Even when $n$ is squarefree, the existence of one non-trivial divisor pair with a square
   sum does not by itself force both $A$ and $B$ to be prime (362 values of $t$).

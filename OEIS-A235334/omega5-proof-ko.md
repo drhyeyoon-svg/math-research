@@ -133,14 +133,14 @@ $$
 - 여섯 소수는 $n$의 서로 다른 소인수 가운데 임의로 고른다. $n$이 여섯 소수의 곱과 같아야 한다는 가정은 없다.
 - 반데르몽드 곱의 상한만으로는 정수 행렬식이 0일 가능성을 없앨 수 없다. 1절의 부호 귀납과 내부에서의 엄격한 비영성이 이 문제를 해결한다.
 - $P(n)$을 만족하는 수가 실제로 소인수 5개를 가질 수 있다고 주장하지 않는다. 이 방법의 배제 범위는 6개 이상이다.
-- 1절의 행렬식 보조정리 자체를 새 결과로 주장하지 않는다. 양의 증가열과 $\{0,1,\dots,m-2\}$ 밖의 지수 $r\ge0$에 대해 $[(1+x_iy_j)^r]$의 모든 소행렬식이 0이 아니고 같은 크기의 소행렬식끼리는 부호가 같다는 사실(크기가 다르면 부호가 다를 수 있다)은 T. Jain, *Hadamard powers of some positive matrices* ([arXiv:1803.06803](https://arxiv.org/abs/1803.06803), 정리 2.4)에 있으며, $(m,\alpha)=(4,\tfrac12)$의 비영성을 포함한다. 이런 행렬식을 $\Delta(x)\Delta(y)$로 나눈 닫힌 공식은 A. Yu. Orlov, *New solvable matrix integrals* ([arXiv:nlin/0209063](https://arxiv.org/abs/nlin/0209063), 식 (46)–(48))에 나온다(그 식에서 상수 $\tfrac1{256}$을 직접 유도해 보지는 않았다). 반데르몽드형 적분 항등식 일반은 P. J. Forrester, S. O. Warnaar, *The importance of the Selberg integral*, Bull. Amer. Math. Soc. 45 (2008) ([arXiv:0710.3981](https://arxiv.org/abs/0710.3981))를 참고. 세 문헌 모두 A235334를 다루지 않는다. 여기서 내놓는 것은 약수쌍에 대한 적용과, 두 가지 소인수 배치를 결합해 절대 상한 5를 얻은 부분이다.
+- 1절의 행렬식 보조정리 자체를 새 결과로 주장하지 않는다. 양의 증가열과 $\{0,1,\dots,m-2\}$ 밖의 지수 $r\ge0$에 대해 $[(1+x_iy_j)^r]$의 모든 소행렬식이 0이 아니고 같은 크기의 소행렬식끼리는 부호가 같다는 사실(크기가 다르면 부호가 다를 수 있다)은 T. Jain, *Hadamard powers of some positive matrices* ([arXiv:1803.06803](https://arxiv.org/abs/1803.06803), 정리 2.4)에 있으며, $(m,\alpha)=(4,\tfrac12)$의 비영성을 포함한다. 이런 행렬식을 $\Delta(x)\Delta(y)$로 나눈 닫힌 공식은 A. Yu. Orlov, *New solvable matrix integrals* ([arXiv:nlin/0209063](https://arxiv.org/abs/nlin/0209063), 식 (46)–(48))에 나온다(그 식에 $n=4$, $a=\tfrac52$를 넣으면 $c_4=-256$, 즉 $1/|c_4|=\tfrac1{256}$로 같은 상수가 나온다. 이 원고의 상한은 1절의 귀납법으로 따로 증명한다). 반데르몽드형 적분 항등식 일반은 P. J. Forrester, S. O. Warnaar, *The importance of the Selberg integral*, Bull. Amer. Math. Soc. 45 (2008) ([arXiv:0710.3981](https://arxiv.org/abs/0710.3981))를 참고. 세 문헌 모두 A235334를 다루지 않는다. 여기서 내놓는 것은 약수쌍에 대한 적용과, 두 가지 소인수 배치를 결합해 절대 상한 5를 얻은 부분이다.
 
 ## 5. 검산한 내용
 
 `verify/` 폴더 참고.
 
 - `check_lemma.py`: $m=3,4$에서 상자 적분 항등식(기호 계산), 네 상수 $C_m(\alpha)$의 정확한 유리수 값($\tfrac1{256},\tfrac3{16},\tfrac32,1$), $D_m$의 부호가 일정하고 0이 아니며 (1)을 만족하는지에 대한 고정밀 무작위 검사, $X^5Y^6/Q^{44}$의 지수 계산(기호 계산).
-- `check_inequality.py`: 실수 $n$에 대해 (2)의 상한과 $\det Z\ne0$을 무작위로 검사한다. $Z$의 성분이 정수라는 데서 나오는 하한 $1\le|\det Z|$는 검사하지 않는다.
+- `check_inequality.py`: 실수 $n$에 대해 (2)의 상한과 $\det Z\ne0$을 무작위로 검사한다. 이 검사는 하한 $1\le|\det Z|$를 다루지 않는다. 이 하한은 $P(n)$에 따른 성분의 정수성과 식 (1)에 따른 행렬식의 비영성에서 나온다.
 
 이 검산은 논증을 뒷받침할 뿐이며, 증명은 위의 본문이다.
 
