@@ -1,16 +1,33 @@
-# OEIS A235334 — notes and a bound on the number of prime factors
+# OEIS A235334 — proof candidate for the full conjecture
 
 [![DOI](https://zenodo.org/badge/github/1513746203.svg)](https://doi.org/10.5281/zenodo.25691905)
 
-[OEIS A235334](https://oeis.org/A235334) lists the numbers $n$ such that $a+b$ is a perfect
-square for every pair of positive integers with $ab=n$. Call this property $P(n)$. The OEIS
-entry conjectures that every term $n>3$ is a product of twin primes. The conjecture is open;
-see the [Left to Solve problem page](https://lefttosolve.com/p/oeis-a235334).
+**원래 추측 전체에 대한 증명 후보(미심사)** · 28 December 2026
 
-This folder does **not** resolve the conjecture. It records one partial result and the checks
-behind it.
+For a positive integer $n$, let $P(n)$ mean that every positive factor pair of $n$ has a square sum.
+The [English manuscript](A235334-elementary-review-en.pdf) proposes that every $n>3$ satisfying $P(n)$
+equals $(2t^2-1)(2t^2+1)$ for an integer $t\ge2$ with both factors prime.
+The converse follows from the two factor pairs. The argument treats multiples of 3 directly
+and uses an algebraic determinant estimate in Appendix A. It does not address infinitude.
 
-## Result
+Hyeyoon Jang directed the work. ChatGPT generated the draft and Claude checked the mathematical argument.
+AI checks cannot replace independent expert review. The manuscript awaits peer review and Lean verification.
+
+**Status.** Treat this as a claim awaiting review, not as an established theorem. No priority claim is made:
+the [problem page](https://lefttosolve.com/p/oeis-a235334) listed no verified solution when this was posted
+(28 December 2026), but unpublished or unindexed work cannot be ruled out. The argument does not use the
+quartic lemmas R2.H1 and R2.H2 of the existing reduction. If you find an error or earlier work, please open an issue.
+
+- [LaTeX source](A235334-elementary-review-en.tex) — run pdfLaTeX twice.
+- [Changes and review guide in Korean](A235334-changes-KO.md)
+- [Selected checks](verify_elementary.py) — run `python3 verify_elementary.py` with SymPy installed.
+  These checks cover selected identities and bounds only.
+- [OEIS](https://oeis.org/A235334) · [Left to Solve](https://lefttosolve.com/p/oeis-a235334)
+
+## Earlier partial result (v0.1.1)
+
+The following record, including the DOI, AI disclosure and determinant constant, describes the earlier paper only.
+The full draft above uses the weaker constant $1/128$.
 
 **Theorem (proof candidate).** If $P(n)$ holds, then $n$ has at most five distinct prime
 factors: $\omega(n)\le 5$.
@@ -107,6 +124,9 @@ prime factors in total for every term.
 
 | Path | Content |
 |---|---|
+| `A235334-elementary-review-en.pdf`, `A235334-elementary-review-en.tex` | Proof candidate for the full conjecture, English, and its LaTeX source |
+| `verify_elementary.py` | Exact checks of selected identities, sign patterns and numeric bounds in that manuscript |
+| `A235334-changes-KO.md` | What changed against the earlier Korean draft, and a review guide (Korean) |
 | `omega5-proof-en.pdf`, `omega5-proof-en.tex` | Proof of $\omega(n)\le5$, English, typeset (reference version) and its LaTeX source |
 | `omega5-proof-en.md` | The same proof in Markdown, for reading on GitHub |
 | `omega5-proof-ko.md` | Same proof, Korean (the original text, with the remarks section updated) |
@@ -121,7 +141,6 @@ Run the checks with `pip install sympy mpmath`, then
 
 ---
 
-**한국어 요약.** OEIS A235334(모든 약수쌍의 합이 제곱수인 정수)에 대해, 그런 정수의 서로 다른
-소인수는 많아야 5개라는 부분 결과의 증명 후보와 검산 자료입니다. 원래 추측(쌍둥이 소수의 곱)은
-여전히 미해결입니다. 증명은 ChatGPT로 도출하고 Claude로 다시 검산했으며(AI끼리의 검산이며 전문가의 독립 검토가 아님),
-전문가 검토와 Lean 검증은 아직 받지 않았습니다. 오류나 선행 연구를 아시면 Issue로 알려 주세요.
+**한국어 요약**  기존 v0.1.1은 서로 다른 소인수가 최대 5개라는 부분 결과를 다룬다.
+이번 원고는 3개, 4개, 5개인 경우를 각각 배제하여 원래 추측 전체의 증명을 제안한다.
+두 원고 모두 전문가 심사와 Lean 검증을 받지 않았다. 오류나 선행 연구를 아시면 Issue로 알려 주세요.

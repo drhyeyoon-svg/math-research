@@ -1,15 +1,26 @@
 {
-  "title": "OEIS A235334: integers all of whose divisor-pair sums are squares have at most five distinct prime factors (proof candidate)",
-  "description": "Proof candidate for the bound omega(n) <= 5 for terms of OEIS A235334 (numbers n such that a + b is a perfect square for every factorization n = a * b), with verification scripts and an exhaustive check for t <= 10^7. Not peer reviewed and not formalized. The proof was generated with ChatGPT (OpenAI) and checked with a second AI system, Claude (Anthropic); this is a check by AI systems, not an independent expert review. No priority claim is made.",
+  "title": "OEIS A235334: proof candidate that integers all of whose divisor-pair sums are squares are products of twin primes 2t^2-1, 2t^2+1",
+  "description": "Proof candidate for the conjecture attached to OEIS A235334: if n > 3 and a + b is a perfect square for every factorization n = a * b, then n = (2t^2 - 1)(2t^2 + 1) with both factors prime. The argument is elementary and does not use the quartic lemmas R2.H1 and R2.H2 of the existing Left to Solve reduction. Also included: the earlier partial result omega(n) <= 5 (version 0.1.1), verification scripts, and an exhaustive check for t <= 10^7. Not peer reviewed and not formalized. Hyeyoon Jang directed the work; the drafts were generated with ChatGPT (OpenAI) and the mathematical argument was checked with Claude (Anthropic). Checks by AI systems are not an independent expert review. No priority claim is made.",
   "creators": [
-    { "name": "Jang, Hyeyoon" }
+    {
+      "name": "Jang, Hyeyoon"
+    }
   ],
   "upload_type": "publication",
   "publication_type": "workingpaper",
   "access_right": "open",
   "license": "cc-by-4.0",
-  "keywords": ["OEIS A235334", "twin primes", "determinant method", "number theory"],
+  "keywords": [
+    "OEIS A235334",
+    "twin primes",
+    "divisor pairs",
+    "elementary number theory",
+    "determinant method"
+  ],
   "related_identifiers": [
-    { "identifier": "https://oeis.org/A235334", "relation": "references" }
+    {
+      "identifier": "https://oeis.org/A235334",
+      "relation": "references"
+    }
   ]
 }

@@ -11,7 +11,7 @@ https://creativecommons.org/licenses/by/4.0/
 You may share and adapt it for any purpose, provided you give appropriate credit and indicate
 whether changes were made.
 
-## Code (`verify/*.py`, `computation/*.c`)
+## Code (`*.py`, `*.c`, in this folder and its subfolders)
 
 MIT License
 
