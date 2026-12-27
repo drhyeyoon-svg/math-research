@@ -164,7 +164,8 @@ a contradiction. Hence $\omega(n)\le 5$. $\square$
 - The determinant lemma of Section 1 is not claimed as new. For exponents $r\ge0$ outside
   $\{0,1,\dots,m-2\}$ and positive increasing sequences, T. Jain, *Hadamard powers of some
   positive matrices* ([arXiv:1803.06803](https://arxiv.org/abs/1803.06803), Theorem 2.4),
-  shows that every minor of $[(1+x_iy_j)^r]$ is nonzero with a fixed sign; this contains the
+  shows that every minor of $[(1+x_iy_j)^r]$ is nonzero and that all minors of the same size
+  have the same sign (the sign may differ from one size to another); this contains the
   non-vanishing for $(m,\alpha)=(4,\tfrac12)$. Closed formulas for determinants of this type
   divided by $\Delta(x)\Delta(y)$ appear in A. Yu. Orlov, *New solvable matrix integrals*
   ([arXiv:nlin/0209063](https://arxiv.org/abs/nlin/0209063), eqs. (46)–(48)); we have not

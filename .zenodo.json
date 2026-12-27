@@ -1,6 +1,6 @@
 {
   "title": "OEIS A235334: integers all of whose divisor-pair sums are squares have at most five distinct prime factors (proof candidate)",
-  "description": "Proof candidate for the bound omega(n) <= 5 for terms of OEIS A235334 (numbers n such that a + b is a perfect square for every factorization n = a * b), with verification scripts and an exhaustive check for t <= 10^7. Not peer reviewed and not formalized. The proof was generated with ChatGPT (OpenAI) and checked independently with Claude (Anthropic). No priority claim is made.",
+  "description": "Proof candidate for the bound omega(n) <= 5 for terms of OEIS A235334 (numbers n such that a + b is a perfect square for every factorization n = a * b), with verification scripts and an exhaustive check for t <= 10^7. Not peer reviewed and not formalized. The proof was generated with ChatGPT (OpenAI) and checked with a second AI system, Claude (Anthropic); this is a check by AI systems, not an independent expert review. No priority claim is made.",
   "creators": [
     { "name": "Jang, Hyeyoon" }
   ],

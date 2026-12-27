@@ -16,9 +16,12 @@ factors: $\omega(n)\le 5$.
 - Proof: [`omega5-proof-en.md`](omega5-proof-en.md) (English),
   [`omega5-proof-ko.md`](omega5-proof-ko.md) (Korean original).
 - Only $P(n)$ is used. No oddness, squarefreeness or special shape of $n$ is assumed.
-- Method: a $4\times4$ matrix of the integer square roots $\sqrt{d+n/d}$ has a nonzero integer
-  determinant, while a Vandermonde-type estimate makes that determinant smaller than 1 in
-  absolute value as soon as six distinct primes divide $n$.
+- Method: for suitable divisors, the $4\times4$ matrix of the integer square roots
+  $\sqrt{d+n/d}$ has a nonzero integer determinant, so its absolute value is at least 1. A
+  Vandermonde-type estimate bounds the same determinant from above. If six distinct primes
+  divide $n$, two such matrices (two ways of placing the primes) are considered together, and
+  the combined estimate shows that at least one of the two determinants has absolute value
+  below 1 — a contradiction.
 
 ### Status — please read
 
@@ -55,6 +58,10 @@ No term with a composite factor $2t^2\pm1$ was found. This is a finite check, no
 The reduction $n=4t^4-1=(2t^2-1)(2t^2+1)$ and most structural results on this problem are due
 to other contributors of the Left to Solve project, in particular GitHub user **marbin2050**:
 
+- [Reduction R2, pull request #116707](https://github.com/lefttosolve2/open-math-agents/pull/116707) (`reductions/oeis-a235334.R2.lean`) — the
+  reduction to $n=4t^4-1$ with $3\mid t$, $7\nmid n$, and the Lean theorem
+  `squarefree_of_factor_sums`: $n>3$ and $P(n)$ imply that $n$ is squarefree.
+
 - [QuarticInertUpper.lean](https://github.com/marbin2050/open-math-agents/blob/574960910dcb74c625b820d90a1f16e58e164ab9/research/QuarticInertUpper.lean)
   — divisors of $2t^2+1$ via sums of two squares (Lean).
 - [QuarticThreeCofactor.md](https://github.com/marbin2050/open-math-agents/blob/4332126c0576eff7c9b282cdbab712af273ce81f/research/QuarticThreeCofactor.md),
@@ -70,8 +77,8 @@ to other contributors of the Left to Solve project, in particular GitHub user **
 - [QuarticSmallPrimeDivisor.md](https://github.com/marbin2050/open-math-agents/blob/59550612c2b65212a32e081b8f52a1d8900eb37a/research/QuarticSmallPrimeDivisor.md)
   — the terms with a prime factor below 163 are exactly 3, 323 and 5183.
 
-The bound here is of a different kind from the last item: it has no exceptional set, but it is
-much weaker (five instead of the conjectured two).
+The bound here is of a different kind from the one in QuarticTwinScaleBound.md, Section 5: it
+has no exceptional set, but it is much weaker (five in total instead of two in each factor).
 
 ## Files
 

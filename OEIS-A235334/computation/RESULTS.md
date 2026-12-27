@@ -22,9 +22,9 @@ gcc -O3 -march=native -o a235334_check a235334_check.c -lm
 | … with at least two such pairs | 3 |
 
 "Non-trivial" excludes the pairs $(1,n)$ and $(A,B)$, whose sums are always squares.
-The last two rows count squarefree $n$ only: the program skips every $t$ for which
-$2t^2-1$ or $2t^2+1$ has a square factor, so near misses among non-squarefree $n$ are not
-included in 362 and 3.
+The last three rows count squarefree $n$ only: the program skips every $t$ for which
+$2t^2-1$ or $2t^2+1$ has a square factor, so non-squarefree $n$ are not included in the
+counts 0, 362 and 3.
 
 For $t\le400$ the list of $t$ with $P(4t^4-1)$ was compared with a direct divisor enumeration
 and agrees: 1, 3, 6, 21, 24, 36, 42, 45, 87, 102, 132, 153, 186, 204, 228, 237, 273, 297, 300,
@@ -34,7 +34,8 @@ and agrees: 1, 3, 6, 21, 24, 36, 42, 45, 87, 102, 132, 153, 186, 204, 228, 237, 
 
 - Every term of A235334 with $3<n\le 4\cdot10^{28}-1$ is a product of two twin primes.
   (This uses the known reduction that any $n>3$ with $P(n)$ equals $4t^4-1$ for some $t\ge2$,
-  and that such $n$ is squarefree.)
+  and that such $n$ is squarefree; both are in reduction R2,
+  [pull request #116707](https://github.com/lefttosolve2/open-math-agents/pull/116707), theorem `squarefree_of_factor_sums`.)
 - It is a finite verification. It proves nothing beyond the stated range.
 - Even when $n$ is squarefree, the existence of one non-trivial divisor pair with a square
   sum does not by itself force both $A$ and $B$ to be prime (362 values of $t$).
