@@ -1,6 +1,6 @@
 # Licences
 
-Copyright (c) 2026 drhyeyoon-svg
+Copyright (c) 2026 Hyeyoon Jang
 
 ## Text (`*.md`)
 
