@@ -17,7 +17,7 @@ gcc -O3 -march=native -o a235334_check a235334_check.c -lm
 |---|---:|
 | $t\le10^7$ with $P(4t^4-1)$ | 54,756 (this includes $t=1$, $n=3$) |
 | … of which $2t^2-1$ or $2t^2+1$ is composite | **0** |
-| composite cases in which $p+n/p$ is a square for every *prime* $p\mid n$ | 0 |
+| cases where $A$ or $B$ is composite and $p+n/p$ is a square for every *prime* $p\mid n$ | 0 |
 | squarefree $n$ with a composite factor and at least one non-trivial divisor pair whose sum is a square | 362 |
 | … with at least two such pairs | 3 |
 

@@ -1,0 +1,302 @@
+% Reference English version of the proof, OEIS A235334 (omega5-proof-en.md is a reading copy).
+% Build with pdfLaTeX twice. No external files, bibliography or shell escape needed.
+% Text licensed under CC BY 4.0. See the accompanying LICENSE.md.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[margin=28mm,top=25mm,bottom=25mm,headheight=28pt,headsep=8mm,footskip=13mm]{geometry}
+\usepackage{microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{132F44}
+\definecolor{accent}{HTML}{076563}
+\definecolor{muted}{HTML}{4B6572}
+\definecolor{rulegray}{HTML}{B3CACB}
+\usepackage[colorlinks,linkcolor=accent,urlcolor=accent,citecolor=accent]{hyperref}
+\hypersetup{pdftitle={Positive integers all of whose divisor-pair sums are squares have at most five distinct prime factors},
+ pdfauthor={Hyeyoon Jang},pdfsubject={OEIS A235334, proof candidate for review},
+ pdfkeywords={A235334, divisors, Vandermonde determinant, distinct prime factors}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{1em}
+\renewcommand{\baselinestretch}{1.10}
+\pagestyle{fancy}\fancyhf{}
+\newcommand{\running}[1]{{\sffamily\small\color{muted}#1}}
+\fancyhead[L]{\running{\textbf{OEIS A235334}}}
+\fancyhead[R]{\running{Proof candidate for review}}
+\fancyfoot[L]{\running{Hyeyoon Jang\enspace $\cdot$ \enspace 28 December 2026}}
+\fancyfoot[R]{\running{\thepage}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height .55pt\hfill}}
+\renewcommand{\footrulewidth}{0pt}
+\newcommand{\sect}[2]{\par\addvspace{9pt}\pdfbookmark[1]{#1. #2}{sec#1}%
+  {\large\sffamily\bfseries\color{ink}#1.\quad #2\par}\nobreak\vspace{1pt}}
+\newcommand{\runin}[1]{\textcolor{accent}{\textsf{\textbf{#1}}}\enspace}
+\newcommand{\bibitemline}[2]{\par\begingroup\small\hangindent=2em\hangafter=1%
+ \makebox[2em][l]{\textcolor{accent}{\textsf{[#1]}}}#2\par\endgroup}
+\newcommand{\finishproofmark}{\hfill\ensuremath{\square}}
+\raggedbottom
+\begin{document}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\abovedisplayshortskip}{4pt plus 1pt minus 1pt}
+\setlength{\belowdisplayshortskip}{6pt plus 1pt minus 1pt}
+
+{\raggedright\color{ink}\fontsize{20}{23.5}\selectfont\bfseries
+Positive integers all of whose divisor-pair sums are squares have at most five distinct prime factors\par}
+\vspace{3pt}
+{\sffamily\color{accent}\large Hyeyoon Jang\par}
+{\small\color{muted}28 December 2026\quad$\cdot$\quad Version 0.1.1\par}
+{\small\color{muted}Repository, scripts and contact (GitHub Issues):
+\href{https://github.com/drhyeyoon-svg/math-research}{\texttt{github.com/drhyeyoon-svg/math-research}}, folder \texttt{OEIS-A235334}\par}
+
+\runin{Status.}This proof candidate has undergone AI-assisted checks. It has not
+been peer reviewed or formalized in Lean. No priority claim is made. A Korean
+version, \texttt{omega5-proof-ko.md}, is in the repository.
+
+\runin{Theorem.}Let \(n\) be a positive integer. Write \(P(n)\) for the condition that
+\(d+e\) is a perfect square for every pair of positive integers \(d,e\) with \(de=n\).
+Let \(\omega(n)\) count distinct prime factors. Then
+\[
+  \boxed{\,P(n)\ \Longrightarrow\ \omega(n)\le 5\,}.
+\]
+The square root may vary with the pair. We use only \(P(n)\), without assuming
+oddness, squarefreeness or a representation \(n=4t^4-1\).
+The conjecture associated with A235334 asks whether every such \(n>3\)
+is a product of twin primes [1, 2]. That question remains open.
+Earlier results on the sequence are recalled in Section~4.
+
+\runin{Proof strategy.}Six distinct prime divisors would give two integer
+matrices. We show that both determinants are nonzero, then combine
+their upper bounds to force at least one absolute value below one.
+The proof uses neither a numerical search nor elliptic curves.
+
+\sect{1}{A determinant lemma}
+For strictly increasing sequences \(0\le x_1<\cdots<x_m\) and
+\(0\le y_1<\cdots<y_m\), put
+\[
+  \Delta(x)=\prod_{i<j}(x_j-x_i),\qquad
+  D_m(\alpha;x,y)=\det\bigl[(1+x_i y_j)^\alpha\bigr]_{i,j=1}^{m}.
+\]
+We consider the four pairs
+\[
+  (m,\alpha)=(4,\tfrac12),\ (3,-\tfrac12),\ (2,-\tfrac32),\ (1,-\tfrac52).
+\]
+For each pair the sign of the determinant is independent of \(x,y\), and
+\begin{equation}
+ 0<|D_m(\alpha;x,y)|\le C_m(\alpha)\Delta(x)\Delta(y),
+ \qquad C_m(\alpha)=\prod_{j=0}^{m-1}\left|\binom{\alpha}{j}\right|.
+ \label{eq:lemma}
+\end{equation}
+
+\runin{Proof.}For \(m=1\), we have \(0<(1+x_1y_1)^{-5/2}\le1\).
+For the step from \((m-1,\alpha-1)\) to \((m,\alpha)\), take
+\((1+x_i y_1)^\alpha\) out of row \(i\) and set
+\[
+ u_i=\frac{x_i}{1+x_i y_1},\qquad v_j=y_j-y_1.
+\]
+The remaining entries are \((1+u_i v_j)^\alpha\), since
+\((1+x_i y_j)/(1+x_i y_1)=1+u_i v_j\). The first column consists of ones,
+and \(u_1<\cdots<u_m\).
+
+\runin{The sign.}Starting at the bottom, subtract the preceding row from each row
+after the first. Expand along the first column. Each remaining difference is
+\[
+ (1+u_{i+1}v_j)^\alpha-(1+u_i v_j)^\alpha
+ = \int_{u_i}^{u_{i+1}}\alpha v_j(1+zv_j)^{\alpha-1}\,dz .
+\]
+Let \(\mathcal B=\prod_{i=1}^{m-1}[u_i,u_{i+1}]\), \(v'=(v_2,\ldots,v_m)\)
+and \(dz=dz_1\cdots dz_{m-1}\). Multilinearity in the rows gives
+\[
+\begin{aligned}
+ D_m(\alpha;x,y)
+   & =\left(\prod_{i=1}^{m}(1+x_i y_1)^\alpha\right)
+      \alpha^{m-1}\left(\prod_{j=2}^m v_j\right)\\
+   &\qquad{}\cdot\int_{\mathcal B}D_{m-1}(\alpha-1;z,v')\,dz .
+\end{aligned}
+\]
+In the interior of \(\mathcal B\) we have \(z_1<\cdots<z_{m-1}\).
+Also \(0<v_2<\cdots<v_m\). By induction the integrand has one sign and
+never vanishes in the interior. The integral is therefore nonzero.
+The prefactor has a fixed, nonzero sign. This proves the sign assertion
+and non-vanishing at each step.
+
+\runin{The size.}The required integral of a Vandermonde product is
+\[
+ \int_{\mathcal B}\Delta(z)\,dz
+ =\det\left[\frac{u_{i+1}^{\,j}-u_i^{\,j}}{j}\right]_{i,j=1}^{m-1}
+ =\frac{\Delta(u)}{(m-1)!}.
+\]
+The first equality follows by integrating the rows of the Vandermonde
+matrix separately. For the second, take \(1/j\) out of column \(j\).
+The resulting determinant is obtained from the size-\(m\) Vandermonde
+matrix on \(u\) by taking adjacent row differences and expanding along
+its first column. Since
+\[
+ u_j-u_i=\frac{x_j-x_i}{(1+x_i y_1)(1+x_j y_1)}\qquad(i<j),
+\]
+we have
+\[
+ \Delta(u)=\frac{\Delta(x)}{\prod_{i=1}^{m}(1+x_i y_1)^{m-1}},
+ \qquad
+ \Delta(v')\prod_{j=2}^m v_j=\Delta(y).
+\]
+Applying the inductive bound under the integral now yields
+\[
+ |D_m|
+ \le\frac{|\alpha|^{m-1} C_{m-1}(\alpha-1)}{(m-1)!}
+ \Delta(x)\Delta(y)\prod_{i=1}^m(1+x_i y_1)^{\alpha-m+1}.
+\]
+Here \(\alpha-m+1=-5/2\), so the final product is at most one.
+The binomial identity
+\(\binom{\alpha}{j}=(\alpha/j)\binom{\alpha-1}{j-1}\) for \(j\ge1\)
+shows that the coefficient is \(C_m(\alpha)\). This proves~\eqref{eq:lemma}.
+In particular,
+\[
+ C_4(\tfrac12)=1\cdot\tfrac12\cdot\tfrac18\cdot\tfrac1{16}
+ =\tfrac1{256}.\qquad\square
+\]
+
+\sect{2}{An integer matrix built from divisor pairs}
+Let \(1=a_1<a_2<a_3<a_4\) and \(1=b_1<b_2<b_3<b_4\) be integers with
+\(a_i b_j\mid n\) for all \(i,j\). By \(P(n)\) the entries
+\[
+ Z_{ij}=\sqrt{a_i b_j+\frac{n}{a_i b_j}}
+       =\frac{\sqrt n}{\sqrt{a_i}\sqrt{b_j}}\,
+         \sqrt{1+\frac{a_i^2 b_j^2}{n}}
+\]
+are integers. Apply~\eqref{eq:lemma} with \(x_i=a_i^2,\ y_j=b_j^2/n\).
+The determinant of \(Z\) is a nonzero integer, so
+\begin{equation}
+  1\le |\det Z|
+  \le\frac{\Delta(a^2)\Delta(b^2)}{256\,n^4\sqrt{\prod_{i=1}^4 a_i b_i}} .
+  \label{eq:integer}
+\end{equation}
+Here \(a^2=(a_1^2,\ldots,a_4^2)\), and similarly for \(b^2\).
+The four row factors contribute \(n^2\), while the six differences in
+\(\Delta(y)\) contribute \(n^{-6}\), giving \(n^{-4}\) in total.
+
+For \(i<j\) we have \(a_j^2-a_i^2<a_j^2\), and likewise for \(b\).
+The resulting exponent of \(a_j b_j\) for \(j\ge2\) is \(2(j-1)-1/2\).
+Since \(a_1=b_1=1\), inequality~\eqref{eq:integer} implies
+\begin{equation}
+  256\,n^4 < (a_2 b_2)^{3/2}(a_3 b_3)^{7/2}(a_4 b_4)^{11/2}.
+  \label{eq:power}
+\end{equation}
+
+\sect{3}{Two configurations exclude six prime factors}
+Suppose distinct primes \(p_1<\cdots<p_6\) all divide \(n\).
+In each row of the table, the primes used for the row divisors are
+disjoint from those used for the column divisors. All sixteen products
+\(a_i b_j\) thus divide \(n\). Configuration II uses \(p_1p_2>p_2\).
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+\textcolor{accent}{\sffamily Configuration}&
+\textcolor{accent}{\sffamily Row divisors}&
+\textcolor{accent}{\sffamily Column divisors}\\
+\midrule
+I  & \(1,\ p_1,\ p_3,\ p_5\)     & \(1,\ p_2,\ p_4,\ p_6\)\\
+II & \(1,\ p_1,\ p_2,\ p_1p_2\) & \(1,\ p_3,\ p_4,\ p_5\)\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The two right-hand sides of~\eqref{eq:power} are
+\[
+\begin{aligned}
+ X&=(p_1p_2)^{3/2}(p_3p_4)^{7/2}(p_5p_6)^{11/2},\\
+ Y&=p_1^7p_2^9p_3^{3/2}p_4^{7/2}p_5^{11/2}.
+\end{aligned}
+\]
+Raise the first inequality to the fifth power and the second to the sixth.
+Multiplying and writing \(Q=p_1p_2p_3p_4p_5p_6\), we obtain
+\[
+\begin{aligned}
+ 256^{11}n^{44}&<X^5Y^6\\
+ &=Q^{44}\left(\frac{p_1}{p_4}\right)^{11/2}
+  \left(\frac{p_2}{p_3}\right)^{35/2}
+  \left(\frac{p_5}{p_6}\right)^{33/2}\\
+ &<Q^{44}\le n^{44}.
+\end{aligned}
+\]
+This is a contradiction. Hence \(\omega(n)\le5\).\finishproofmark
+
+\sect{4}{Scope and remarks}
+\runin{The bound.}The six primes may be any six distinct prime factors of
+\(n\), since only \(Q\mid n\) is needed. Even replacing \(256^{11}\) by one
+in the final strict inequality would give a contradiction. The argument
+does require non-vanishing, which follows from the induction in Section~1.
+
+The proof excludes six or more distinct prime factors. Whether a term
+with exactly five exists is left open. All known terms \(n>3\) are products
+of twin primes and have \(\omega(n)=2\).
+
+\runin{Earlier work on the sequence.}For \(n>3\), property \(P(n)\) forces
+\(n=4t^4-1=(2t^2-1)(2t^2+1)\) for some \(t\ge2\), and \(n\) is squarefree. This
+reduction is due to contributors of the Left to Solve project [2]; the
+squarefreeness is the Lean theorem \texttt{squarefree\_of\_factor\_sums} in
+reduction R2 by the GitHub user marbin2050 [3]. The same author shows that for
+every \(\varepsilon>0\), all but \(O_\varepsilon(T^{2/3+\varepsilon})\) of the valid
+\(t\le T\) have at most two prime factors in each of \(2t^2-1\) and \(2t^2+1\)
+[4, Section 5], and that for \(3\mid t\) at most three prime factors of \(n\),
+counted with multiplicity, are not congruent to \(1\) modulo \(81\) [5]. We did not find an
+absolute bound on \(\omega(n)\) in these sources. The theorem above has no
+exceptional set, but it is much weaker than the conjectured value two; it does
+not use the reduction.
+
+\runin{Related work on the lemma.}We make no claim of novelty for the determinant lemma.
+For strictly increasing positive sequences and
+\(r\ge0\) outside \(\{0,1,\ldots,m-2\}\), Jain [6, Theorem 2.4] shows that
+all minors of \([(1+x_i y_j)^r]\) are nonzero. Minors of the same size
+have the same sign, which may vary with their size. This includes the
+non-vanishing needed for \(m=4,\ r=1/2\) in Section~2.
+
+Orlov [7, equations (46)--(48)] gives related formulas for determinants
+divided by \(\Delta(x)\Delta(y)\). The factor \(1/256\) here is obtained
+by the induction in Section~1. We have not derived it from Orlov's formulas.
+For Vandermonde integral identities see
+Forrester and Warnaar [8, equations (2.24)--(2.25)].
+These references concern the underlying identities. The proposed
+application to A235334 combines two arrangements of divisor pairs.
+
+\sect{5}{What was checked}
+The two scripts are in the folder \texttt{verify/} of the repository named on the first page.
+
+\runin{\texttt{verify/check\_lemma.py}}The script checks the box integral
+symbolically for \(m=3,4\), evaluates the four constants
+\(1/256,3/16,3/2,1\) exactly, and checks the exponents in \(X^5Y^6/Q^{44}\).
+It samples the sign, non-vanishing and bound in~\eqref{eq:lemma} at high
+precision for \(m=2,3,4\).
+
+\runin{\texttt{verify/check\_inequality.py}}For real \(n\) the script
+samples the upper bound in~\eqref{eq:integer} and checks \(\det Z\ne0\).
+The script does not test the lower bound \(1\le|\det Z|\); in the proof that
+bound comes from the entries of \(Z\) being integers.
+
+\runin{Disclosure.}ChatGPT generated the proof under the author's direction.
+Claude, a second AI system, re-derived the steps and wrote the scripts. A check
+by AI systems is not an independent expert review. The scripts support the
+written argument. The theorem does not rely on any finite enumeration of terms.
+
+\sect{6}{References}
+\bibitemline{1}{OEIS Foundation Inc., \href{https://oeis.org/A235334}{Entry A235334}, The On-Line Encyclopedia of Integer Sequences, \url{https://oeis.org/A235334}.}
+\bibitemline{2}{Left to Solve, \href{https://lefttosolve.com/p/oeis-a235334}{problem page for OEIS A235334}, \url{https://lefttosolve.com/p/oeis-a235334}.}
+\bibitemline{3}{marbin2050, reduction R2 for A235334, Lean file \texttt{reductions/oeis-a235334.R2.lean},
+\href{https://github.com/lefttosolve2/open-math-agents/pull/116707}{pull request 116707, \texttt{lefttosolve2/open-math-agents}}, November 2026.}
+\bibitemline{4}{marbin2050, \href{https://github.com/marbin2050/open-math-agents/blob/59550612c2b65212a32e081b8f52a1d8900eb37a/research/QuarticTwinScaleBound.md}{\textit{An exact two-logarithm counting bound for A235334}}
+(file \texttt{QuarticTwinScaleBound.md} in the folder \texttt{research} of
+\texttt{marbin2050/open-math-agents}, commit \texttt{5955061}), 2026.}
+\bibitemline{5}{marbin2050, \href{https://github.com/marbin2050/open-math-agents/blob/59550612c2b65212a32e081b8f52a1d8900eb37a/research/QuarticTernaryDivisors.md}{\textit{Product restrictions in the ternary branch of A235334}}
+(file \texttt{QuarticTernaryDivisors.md}, same folder, repository and commit), 2026.}
+\bibitemline{6}{T. Jain, \textit{Hadamard powers of some positive matrices}, 2018.
+\href{https://arxiv.org/abs/1803.06803}{arXiv:1803.06803}.}
+\bibitemline{7}{A. Yu. Orlov, \textit{New solvable matrix integrals}, 2002.
+\href{https://arxiv.org/abs/nlin/0209063}{arXiv:nlin/0209063}.}
+\bibitemline{8}{P. J. Forrester and S. O. Warnaar, \textit{The importance of the Selberg integral},
+Bull. Amer. Math. Soc. \textbf{45} (2008), 489--534.
+\href{https://arxiv.org/abs/0710.3981}{arXiv:0710.3981}.}
+\vfill
+{\footnotesize\sffamily\color{muted}\copyright\ 2026 Hyeyoon Jang\quad $\cdot$\quad
+\href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International}}
+\end{document}
+

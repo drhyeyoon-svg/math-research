@@ -5,6 +5,10 @@ OEIS A235334 · candidate proof for independent review · 27 December 2026
 > **Status.** This is a proof candidate. It has been re-derived and checked numerically
 > (see `verify/`), but it has **not** been peer reviewed and is **not** formalized in Lean.
 > No priority claim is made. English translation of `omega5-proof-ko.md`.
+>
+> The typeset version [`omega5-proof-en.pdf`](omega5-proof-en.pdf) (source `omega5-proof-en.tex`)
+> is the reference English version. This file is a reading copy for GitHub with the same
+> mathematical content.
 
 **Theorem.** Let $n$ be a positive integer such that
 

@@ -2,7 +2,7 @@
 
 Copyright (c) 2026 Hyeyoon Jang
 
-## Text (`*.md`)
+## Text (`*.md`, `*.tex`, `*.pdf`)
 
 The written material in this folder is licensed under the
 Creative Commons Attribution 4.0 International licence (CC BY 4.0):

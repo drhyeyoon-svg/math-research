@@ -13,7 +13,8 @@ behind it.
 **Theorem (proof candidate).** If $P(n)$ holds, then $n$ has at most five distinct prime
 factors: $\omega(n)\le 5$.
 
-- Proof: [`omega5-proof-en.md`](omega5-proof-en.md) (English),
+- Proof: [`omega5-proof-en.pdf`](omega5-proof-en.pdf) (English, typeset; the reference
+  version), [`omega5-proof-en.md`](omega5-proof-en.md) (the same in Markdown),
   [`omega5-proof-ko.md`](omega5-proof-ko.md) (Korean original).
 - Only $P(n)$ is used. No oddness, squarefreeness or special shape of $n$ is assumed.
 - Method: for suitable divisors, the $4\times4$ matrix of the integer square roots
@@ -84,7 +85,8 @@ has no exceptional set, but it is much weaker (five in total instead of two in e
 
 | Path | Content |
 |---|---|
-| `omega5-proof-en.md` | Proof of $\omega(n)\le5$, English |
+| `omega5-proof-en.pdf`, `omega5-proof-en.tex` | Proof of $\omega(n)\le5$, English, typeset (reference version) and its LaTeX source |
+| `omega5-proof-en.md` | The same proof in Markdown, for reading on GitHub |
 | `omega5-proof-ko.md` | Same proof, Korean (the original text, with the remarks section updated) |
 | `verify/check_lemma.py` | Symbolic and high-precision checks of the determinant lemma, its constants and the exponent arithmetic |
 | `verify/check_inequality.py` | Random test of the upper bound in the key inequality and of $\det Z\ne0$ (the integrality step is not tested) |
