@@ -1,6 +1,6 @@
 {
-  "title": "OEIS A235334: A proof candidate that every term n > 3 is a product of twin primes",
-  "description": "Proof candidate for the conjecture attached to OEIS A235334: if n > 3 and a + b is a perfect square for every positive integer factorization n = a * b, then n = (2t^2 - 1)(2t^2 + 1) with both factors prime. The argument is elementary and does not use the quartic lemmas R2.H1 and R2.H2 of the existing Left to Solve reduction. Also included: the earlier partial result omega(n) <= 5 (version 0.1.1), verification scripts, and an exhaustive check for t <= 10^7. Not peer reviewed and not formalized. Hyeyoon Jang directed the work; the drafts were generated with ChatGPT (OpenAI) and the mathematical argument was checked with Claude (Anthropic). Checks by AI systems are not an independent expert review. No priority claim is made.",
+  "title": "OEIS A235334: A Direct Lean 4 Proof of the Twin-Prime Product Conjecture",
+  "description": "Direct Lean 4 formalization of the elementary v0.2.0 manuscript (DOI 10.5281/zenodo.25694259). Every positive integer n > 3 whose positive complementary divisors always sum to a square is a product (2t^2 - 1)(2t^2 + 1) of two primes; the full classification also includes n = 3. The proof reconstructs the known normalization and squarefreeness argument, and does not import or assume R2.H1, R2.H2, R2.H3 or R2. Its determinant estimate is algebraic. The original conjecture submission PR #402570 passed a separately executed public automated Lean checker on 29 December 2026. The revised paper explains proof independence and verification; the original manuscripts remain unchanged. AI-assisted work directed by Hyeyoon Jang, generated/formalized with ChatGPT, with the manuscript checked by Claude. Not peer reviewed; no priority or infinitude claim. The paper is CC BY 4.0, Lean source Apache 2.0, and Python/C scripts MIT; see OEIS-A235334/LICENSE.md.",
   "creators": [
     {
       "name": "Jang, Hyeyoon"
@@ -15,12 +15,27 @@
     "twin primes",
     "divisor pairs",
     "elementary number theory",
-    "determinant method"
+    "determinant method",
+    "Lean 4",
+    "formal verification"
   ],
   "related_identifiers": [
     {
       "identifier": "https://oeis.org/A235334",
       "relation": "references"
+    },
+    {
+      "identifier": "10.5281/zenodo.25694259",
+      "relation": "isNewVersionOf"
+    },
+    {
+      "identifier": "https://github.com/lefttosolve2/open-math-agents/pull/402570",
+      "relation": "references"
+    },
+    {
+      "identifier": "https://github.com/lefttosolve2/open-math-agents/actions/runs/52482044607/job/162358807207",
+      "relation": "references"
     }
-  ]
+  ],
+  "version": "0.3.0"
 }
