@@ -1,0 +1,53 @@
+{
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "source_sha256": "f110e6492ed57b8cd95afcc75744ed3c15c6dfcece93745a6f89a4a6495ea7b2",
+  "commands": [
+    [
+      "lean",
+      "-j4",
+      "-DwarningAsError=true",
+      "-DautoImplicit=false",
+      "-DrelaxedAutoImplicit=false",
+      "-o",
+      "<temporary-directory>/A235334Direct.olean",
+      "A235334Direct.lean"
+    ],
+    [
+      "leanchecker",
+      "-v",
+      "A235334Direct"
+    ],
+    [
+      "lean",
+      "-j4",
+      "-DwarningAsError=true",
+      "-DautoImplicit=false",
+      "-DrelaxedAutoImplicit=false",
+      "Target.lean"
+    ],
+    [
+      "lean",
+      "-j4",
+      "-DwarningAsError=true",
+      "-DautoImplicit=false",
+      "-DrelaxedAutoImplicit=false",
+      "AuditModules.lean"
+    ],
+    [
+      "lean",
+      "-j4",
+      "-DwarningAsError=true",
+      "-DautoImplicit=false",
+      "-DrelaxedAutoImplicit=false",
+      "Dependency.lean"
+    ]
+  ],
+  "exits": [
+    0,
+    0,
+    0,
+    0,
+    0
+  ]
+}

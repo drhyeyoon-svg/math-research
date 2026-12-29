@@ -1,0 +1,510 @@
+% Standalone draft. Compile twice with pdfLaTeX. No external figures or data.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,xcolor,fancyhdr}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=20pt,headsep=7mm,footskip=12mm]{geometry}
+\definecolor{teal}{HTML}{006963}
+\definecolor{ink}{HTML}{143248}
+\definecolor{soft}{HTML}{506A7A}
+\usepackage[colorlinks,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdfauthor={Hyeyoon Jang},pdftitle={Integers whose complementary divisors always sum to a square},pdfsubject={OEIS A235334, direct Lean 4 proof, unrefereed}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{1.5em}
+\renewcommand{\baselinestretch}{1.045}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{teal}\textbf{OEIS A235334}}
+\fancyhead[R]{\sffamily\small\color{soft}Lean 4 verified; unrefereed}
+\fancyfoot[L]{\sffamily\small\color{soft}29 December 2026\quad $\cdot$\quad v0.3.0}
+\fancyfoot[R]{\sffamily\small\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\newcommand{\sect}[1]{\par\addvspace{8pt}{\large\sffamily\bfseries\color{ink}#1\par}\nobreak}
+\newcommand{\run}[1]{\textbf{\color{teal}#1}\enspace}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Div}{\mathcal D}
+\raggedbottom
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 1pt}
+{\LARGE\sffamily\bfseries\color{ink}Integers whose complementary divisors\\[3pt]always sum to a square\par}
+{\small\sffamily\color{teal}\textbf{Direct proof of the full conjecture (Lean 4 verified; unrefereed)}\\
+Hyeyoon Jang\quad 29 December 2026\quad v0.3.0\\
+\url{https://github.com/drhyeyoon-svg/math-research/tree/main/OEIS-A235334}\par}
+For a positive integer $n$, let $P(n)$ mean that $u+v$ is a square for every pair of positive integers with $uv=n$. Write $\omega(n)$ for the number of distinct prime divisors of $n$.
+
+\run{Theorem.}If $n>3$ satisfies $P(n)$, then for some integer $t\ge2$,
+\[
+n=(2t^2-1)(2t^2+1),\qquad 2t^2-1\ \text{and}\ 2t^2+1\ \text{are both prime}.
+\]
+Conversely, for such $t$ the only unordered pairs have sums $4t^4$ and $4t^2$. The result gives the conjectured characterization in [1,2]. It makes no assertion about the infinitude of these pairs of primes.
+
+\run{Proof plan.}The appendix gives an algebraic proof of $\omega(n)\le5$. Sections 2--8 exclude five primes. Section 9 excludes three and gives a necessary equality for four. Sections 10--11 use the signs from all six pairs of primes to rule out four. The branches with three and four primes are independent of the appendix and the five-prime argument. This direct proof uses neither H1 nor H2. The original conjecture has been checked by the Lean 4 kernel, including a separate public checker run (see the final section).
+
+\sect{1. Reduction and a local dichotomy}
+Throughout the proof assume $P(n)$ and $n>3$. We recall the reduction in [3]. From $1+n=T^2$ and the pair $T-1,T+1$ we see that $2T$ is a square. Thus
+\[
+ T=2t^2,\qquad n=(T-1)(T+1),\qquad t\ge2.
+\]
+The factors are odd and coprime. Write them in either order as $M,G$. If $M=p^2v$ for a prime $p$, the squares $p(1+vG)$ and $p(v+G)$ show that $vG\equiv-1$ and $v\equiv-G\pmod p$. Hence $G^2\equiv1\pmod p$. But $G\equiv\pm2\pmod p$, so $p=3$. Now $9+vG\equiv2\pmod3$, a contradiction. Thus $n$ is squarefree.
+
+\run{If $3\nmid n$,}then $3\mid t$, so $n\equiv-1\pmod9$. For $uv=n$ the sum $u+v$ is divisible by $3$, hence by $9$. It follows that $u^2\equiv1\pmod9$. All divisors are $\pm1$ modulo $9$, every nonunit divisor is at least $17$, and all the square roots are multiples of $6$.
+
+\run{If $3\mid n$,}every other prime factor $p$ satisfies $p\equiv1\pmod3$ by considering $p+n/p$ modulo $3$. The prime $7$ is excluded since $3+n/3$ would be a square congruent to $3$ modulo $7$. The prime $13$ is excluded since $2t^2\equiv\pm1\pmod{13}$ would require a square congruent to $6$ or $7$, whereas the squares are $0,1,3,4,9,10,12$. Thus all other primes are at least $19$. This branch will be handled directly.
+\newpage
+\sect{2. When one factor is prime}
+Suppose $G$ is prime and $M$ has at least three prime factors. Write $G=M+2e$, $e=\pm1$, and split $M=abl$ into three pairwise coprime factors greater than $1$, with $a$ largest. Put $m=bl$, so $a^2\ge m$. In both branches of Section 1, $a\ge17$ and $m\ge57$. Define positive integers $X,Z,Y$ by
+\[
+X^2=b+Gal,\qquad Z^2=l+Gab,\qquad Y^2=m+Ga.
+\]
+Since $X^2Z^2\equiv Y^2\pmod G$, there is a sign $\delta$ for which
+$U=(XZ-(G+\delta)Y)/G$ is an integer. Direct multiplication gives
+\[
+ X^2Z^2-(G+\delta)^2Y^2
+ =-G\{a(b^2-1)(l^2-1)+2(e+\delta)(Ga+m)\}.
+\]
+The expression in braces is positive if $\delta=-e$. If $\delta=e$, it is $4em$ modulo $a$, which is nonzero since $a$ is odd and coprime to $m$.
+
+Now $G-1>0.99am$, $XZ\ge Ga\sqrt m$, and $0.99a^2m<Y^2<1.01a^2m$. Thus
+\[
+ 0<|U|\le\frac{am^2+4Y^2}{XZ+(G+\delta)Y}
+ <\frac{\sqrt m/a+4.04/\sqrt m}{1.96}<1.
+\]
+This contradiction excludes any split with one prime on one side and at least three on the other.
+
+\sect{3. Four blocks}
+Take pairwise coprime, distinct positive integers $a,b,c,d$ with $abcd=n$. One of them may be $1$. For signs $\sigma_x\in\{-1,1\}$ with product $-1$ over the four blocks, put
+\[
+ Q=\sqrt{ab+cd}\sqrt{ac+bd}\sqrt{ad+bc},\qquad
+ R=n\sum_x\frac{\sigma_x}{x},\qquad S=\sum_x\sigma_x x.
+\]
+We have
+\begin{equation}
+ \boxed{\quad (Q/n)^2=\sum_x(x^{-2}+x^2/n),\qquad Q^2=R^2+nS^2.\quad}
+ \tag{1}
+\end{equation}
+For the first identity expand the product. For the second, each cross term of $R^2$ cancels with the term of $nS^2$ indexed by the complementary pair, since the two sign products are opposite.
+
+The three roots are even, so $8\mid Q$. The four signed odd numbers $\sigma_x x$ have product $1$ modulo $4$ because $n\equiv-1\pmod4$. Hence $4\mid S$ and $4\mid R$, using $x^{-1}\equiv x\pmod4$. Also $0\le Q+R\le2Q$.
+
+Call a configuration \emph{degenerate} if one block is the sum of the other three. Equivalently, $S=0$ for some allowed signs. In particular, $Q+R=0$ implies degeneracy.
+\newpage
+\sect{4. Merging two primes}
+Suppose $n$ is a product of five distinct primes. Write $(u,v)$ for the configuration in which $a=uv$ and the other three blocks $b,c,d$ are the remaining primes. No order on $u,v$ is imposed.
+
+\run{Lemma.}If $(u,v)$ is nondegenerate and $uQ/n<2$, there are signs and an integer $K\ge1$ such that
+\begin{equation}
+ v=2Ku-\sigma_a,\qquad u(Q+R)/n=2+2\sigma_a/v.
+ \tag{2}
+\end{equation}
+In particular $uQ/n\ge1-1/v$. If $3\nmid n$, then $K=1$ or $K\ge8$.
+
+\run{Proof.}For each $x=b,c,d$, (1) gives $Q^2\equiv(n/x)^2\pmod x$. Choose $\sigma_x$ so that $x\mid Q+\sigma_x n/x$, and choose $\sigma_a$ to satisfy the product condition. With $N=bcd$ we obtain
+\[
+ L=\frac{Q+R}{4N}\in\Z,\qquad 0<L\le\frac{uvQ}{2n}<v.
+\]
+The identity $(Q+R)(Q-R)=uvNS^2$ yields $4L(4NL-2R)=uvS^2$. Since $R\equiv\sigma_a N\pmod{uv}$ and $\gcd(8N,uv)=1$, this gives
+\[
+ uv\mid L(2L-\sigma_a).
+\]
+The prime $v$ must divide $2L-\sigma_a$, a positive integer less than $2v$. Thus $2L-\sigma_a=v$ and $u\mid L$. Writing $L=Ku$ gives $Q+R=4Kn/v$ and (2).
+
+If $3\nmid n$, Section 1 gives $9\mid Q$. The four signed reciprocals $\sigma_x/x$ are each $\pm1$ modulo $9$ and have product $1$ modulo $9$. Their sum is $0$ or $\pm4$ modulo $9$. Consequently $4K/v\equiv R/n\equiv0,\pm4\pmod9$ and $K\equiv0,\pm1\pmod9$.\done
+
+\sect{5. Degeneracies cannot share a prime}
+If $d=a+b+c$, the three squares in $Q^2$ are the pairwise products of $a+b,a+c,b+c$. These sums have a common squarefree part, dividing their gcd, which is $2$ since it divides $2a,2b,2c$. Two of $a,b,c$ agree modulo $4$, so one sum is $2$ modulo $4$. All three sums are therefore twice squares.
+
+Suppose $(u,v)$ and $(u,w)$ are both degenerate with $v<w$. Let the other primes be $r<s$. The first gives $s-r=uv+w$ or $s+r=|uv-w|$, the second $s-r=uw+v$ or $s+r=uw-v$. Since $uw+v>uv+w>|uv-w|$ and $uw-v>|uv-w|$, only $s-r=uv+w,\ s+r=uw-v$ can hold. In these two configurations $w+r$ and $v+r$, respectively, are twice squares. But
+\[
+ \frac{w+r}{v+r}=\frac{u+1}{u-1}
+\]
+cannot be a rational square, since the reduced terms are consecutive positive integers.
+\newpage
+\sect{6. Five primes and a common estimate}
+Suppose $\omega(n)=5$. By Section 2 the split is three primes against two. Denote their products by $M$ and $G$, respectively, and let $p<q$ be the two smallest of all five primes. Then
+\[
+ T+1\ge M\ge pq^2,\qquad q\ge19,\qquad E=\frac{T+1}{T-1}\le 1.002.
+\]
+If $p\ge17$ then $E<1.001$ and $E\le1+p^{-2}$.
+
+\run{Estimate.}For any $v\ne p$ with $pv\le(T+1)/q$, the configuration $(p,v)$ satisfies
+\begin{equation}
+ (pQ/n)^2\le E\left(1+\frac{3p^2+4}{q^2}\right)<4.
+ \tag{3}
+\end{equation}
+All four blocks are at least $q$. At least three are at most $(T+1)/q$, and all are at most $(T+1)/p$. Indeed, a prime dividing $M$ is at most $(T+1)/(pq)$, and the smaller prime of $G$ is at most $\sqrt{T+1}$. For $f(x)=p^2/x^2+p^2 x^2/n$, comparison at the endpoints gives
+\[
+ f(x)\le
+ \begin{cases}
+ E(p^2+1)/q^2 & q\le x\le(T+1)/q,\\
+ E(1+1/q^2)   & q\le x\le(T+1)/p .
+ \end{cases}
+\]
+To see that endpoints suffice, $f(y)-f(x)=p^2(y^2-x^2)(1/n-1/(x^2y^2))$, so $f$ decreases up to $n^{1/4}$ and then increases. Use $T+1\ge pq^2$ in the endpoint bounds and sum by (1). For $p\ge17$ the strict inequality follows by substituting $q\ge p+2$ and $E\le1+p^{-2}$. For $p=3$ we have the stronger bound $pQ/n<1.10$.
+
+The condition on $pv$ holds for $v=q$ and for every prime $v\ne p$ dividing $M$.
+
+\run{Eliminating $p=3$.}In any such configuration, $p|R|/n\le(1+3p)/q\le10/19$. Thus $p(Q+R)/n<1.10+10/19<2-2/19$, contradicting (2) if the configuration is nondegenerate. Both $(p,q)$ and $(p,v)$ for a prime $v\mid M$ distinct from $p,q$ must be degenerate. This contradicts Section 5. Hence $p\ge17$.
+
+\run{Locating $p$.}If $G=py$ and $M=vrs$, then
+\[
+ p(y-pv-r-s)\ge v(rs-p^2)-p(r+s)-2>0,
+\]
+since $r,s\ge p+2$ give $rs-p^2>r+s$. Thus $(p,v)$ is nondegenerate for every prime $v\mid M$. By (3) and (2), every such $v$ is $\pm1$ modulo $p$. This gives $M\equiv\pm1\pmod p$, impossible as $M=G\pm2$. Hence $p\mid M$.
+\newpage
+\sect{6.1. The two smallest primes must give a degeneracy}
+Suppose $(p,q)$ is nondegenerate. Equations (2)--(3) give $q=2Kp-\sigma_a$ and $q(Q+R)/n=4K$. If $K\ge8$, then $q\ge16p-1$, so (3) gives $pQ/n<1.02$ and the reciprocal sum gives $p|R|/n\le (1+3p)/q<0.20$. This contradicts (2).
+
+Thus $K=1$ and $q=2p\pm1$. Put $\ell{}=q/(q+2)$, so $0.9<\ell{}<1$ and $1-\ell{}<1/p$. In both possible placements of $q$ we claim
+\begin{equation}
+ \frac{q|R|}{n}\le 2\ell{}+\frac{1+E}{p},\qquad
+ \frac{qQ}{n}\le 2\ell{}+\frac{5}{p^2}. \tag{4}
+\end{equation}
+
+\run{Case $M=pqv,\ G=uw$.}Here $v,u,w\ge q+2$ and $uw\ge pq(q+2)/E$. Both $q/u$ and $q/w$ are at most $\ell{}$, and their product is at most $\ell{}E/p$. Their sum is at most $\ell{}+E/p$, by expanding $(\ell{}-q/u)(\ell{}-q/w)\ge0$. Likewise their sum of squares is at most $\ell{}^2+E^2/p^2$. The reciprocal sum proves the first bound in (4), and (1) gives
+\[
+\begin{aligned}
+(qQ/n)^2
+ &=(1+M/G)(p^{-2}+q^2/v^2)+(1+G/M)(q^2/u^2+q^2/w^2)\\
+ &\le(1+E)\big(2\ell{}^2+(1+E^2)/p^2\big)\le4\ell{}^2+7/p^2.
+\end{aligned}
+\]
+Since $\ell{}>0.9$, this proves the second bound in (4).
+
+\run{Case $M=puv,\ G=qw$.}Put $X=q/u,\ Y=q/v,\ F=M/G$. We have $X,Y\le \ell{}$ and $q/w=FXY/p\le E/p$, proving the first bound in (4). Again by (1),
+\[
+\begin{aligned}
+(qQ/n)^2
+ &= p^{-2}+FX^2Y^2+F^2X^2Y^2/p^2+1/F+(1+F/p^2)(X^2+Y^2)\\
+ &\le E(1+E/p^2)(1+\ell{}^2)^2 .
+\end{aligned}
+\]
+Use $\sqrt{E(1+E/p^2)}\le1+2/p^2$ and $1+\ell{}^2=2\ell{}+(1-\ell{})^2$ for the second bound.
+
+Combining both bounds, we obtain
+\[
+ 4=\frac{q(Q+R)}n\le4\ell{}+5/p^2+(1+E)/p<4\ell{}+3/p<4,
+\]
+where the last step uses $8p>3(q+2)$. This proves that $(p,q)$ is degenerate. By Section 5, every other pair containing exactly one of $p,q$ is nondegenerate.
+
+\sect{7. If $q$ divides $G$}
+Write $M=pbc,\ G=qd,\ q<b<c$, and $G-M=\eta=\pm2$. Since $d=(pbc+\eta)/q>pc$, degeneracy gives $d=pq+b+c$. Set $s=b-q\ge2,\ w=c-q\ge4$. Then
+\[
+ 2q=(p-1)(s+w)+(psw+\eta)/q>6(p-1).
+\]
+Now $(p,b)$ is nondegenerate. Since $q>3(p-1)$, (3) gives $pQ/n<1.18$, and $p|R|/n\le1/b+p/q+p/c+p/d<(2p+2)/q\le0.75$. This contradicts (2), since $b>48$ gives $2-2/b>1.93$.
+\newpage
+\sect{8. If $q$ divides $M$}
+Write $A=pq,\ M=Az,\ G=xy,\ x<y$ and $xy=Az+\eta$ with $\eta=\pm2$. For $b=\min(x,z)$ we have $pb\le pz\le(T+1)/q$. The pair $(p,b)$ is nondegenerate, so (2) and (3) give
+\[
+ b=2p\pm1\qquad\text{or}\qquad b\ge16p-1.
+\]
+
+\run{Small case.}Suppose $b=2p\pm1$. Among the four blocks $A,z,x,y$ one must be the sum of the other three. If $z=A+x+y$, then $(x-A)y=A(A+x)+\eta>0$. This would give $b>A$, which is impossible. Two cases remain.
+
+If $y=A+x+z$, then $A(z-x)=x(x+z)-\eta>0$, so $x=b$ and
+\[
+ 0<z-x=\frac{2x^2-\eta}{A-x}
+ \le\frac{2(2p+1)^2+2}{p(p+2)-(2p+1)}<10 .
+\]
+But $A+x$ and $A+z$ are distinct doubles of squares by Section 5, so their difference exceeds $2\sqrt{2A}>10$.
+
+If $A=x+y+z$, then $A(x-z)=x(x+z)+\eta>0$, so $z=b$. As $x<y$, the number $x$ is the smaller root of $f(X)=Az+\eta$ for $f(X)=X(A-z-X)$. Since
+\[
+ f(3p)-Az\ge p(p+2)(p-1)-3p(5p+1)>2,
+\]
+we have $x<3p$. Hence
+\[
+ 0<x-z=\frac{x(x+z)+\eta}{A}<\frac{3p(5p+1)+2}{p(p+2)}<16.
+\]
+But $A-x=y+z=2k^2$ and $A-z=x+y=2l^2$ for positive integers $l>k$. This forces $x-z\ge4k+2>2\sqrt{2(A-3p)}>16$.
+
+\run{Large case.}Now $x,y,z\ge16p-1$. Use the nondegenerate configurations $(p,z)$ and $(q,z)$ with subscripts $1$ and $2$, respectively. Put $\rho=q/p>1$. By (1),
+\[
+\begin{aligned}
+(pQ_1/n)^2&=(1+M/G)(z^{-2}+\rho^{-2})+(1+G/M)p^2(x^{-2}+y^{-2}),\\
+(pQ_2/n)^2&=(1+M/G)(1+(\rho z)^{-2})+(1+G/M)p^2(x^{-2}+y^{-2}).
+\end{aligned}
+\]
+Since $p/x,p/y,p/z<0.063$ and $1/z<0.004$, we have for any allowed signs
+\begin{equation}
+\begin{aligned}
+pQ_1/n &<\sqrt{2.001(\rho^{-2}+0.008)}, & p|R_1|/n&<\rho^{-1}+0.13,\\
+1.413&<pQ_2/n<1.421, & |pR_2/n-\sigma_p|&<0.13 .
+\end{aligned}\tag{5}
+\end{equation}
+By (2)--(3), $p(Q_1+R_1)/n\ge2-2/z>1.99$. For $\rho\ge1.32$ the first two upper bounds in (5) sum to less than $1.97$. Thus $\rho<1.32$.
+
+It follows that $qQ_2/n<1.32\cdot1.421<2$. Apply (2) with $u=q,v=z$ to get
+\[
+ 1.50< p(Q_2+R_2)/n=(2+2\sigma_{qz}/z)/\rho <2.01.
+\]
+By (5) the middle expression exceeds $2.283$ if $\sigma_p=1$ and is below $0.551$ if $\sigma_p=-1$. This contradiction excludes five prime factors.\done
+\newpage
+\sect{9. Three primes and four primes}
+
+\run{Four primes force a degeneracy.}Suppose $\omega(n)=4$. By Section 2 both $M$ and $G$ have two prime factors. Use the four primes themselves as blocks. Grouping the complementary factors within $M$ and within $G$ as in (1) gives
+\[
+ (Q/n)^2=(1+M/G)\sum_{\substack{x\mid M\\x\ \mathrm{prime}}}x^{-2}
+          +(1+G/M)\sum_{\substack{x\mid G\\x\ \mathrm{prime}}}x^{-2},
+\]
+where both sums run over prime divisors. As $T\ge8$, both ratios are at most $9/7$. All but at most one prime are at least $17$, and the remaining prime is at least $3$. Thus
+\[
+ (Q/n)^2\le (1+9/7)(1/9+3/17^2)<0.6^2 .
+\]
+Leave out one prime $p$, and match signs on the other three as in Section 4. With $N=n/p$ the same calculation gives
+\[
+ L=(Q+R)/(4N)\in\Z,\quad 0\le L<0.3p,\quad p\mid L(2L-\sigma_p).
+\]
+If $L>0$ both factors lie strictly between $0$ and $p$, since $0.6p+1<p$ for $p\ge3$. Thus $Q+R=0$ and $S=0$. The largest prime is the sum of the other three. Every pair among the smaller three has a square as its arithmetic mean by Section 5.
+
+If $3\mid n$, the three other primes are all $1$ modulo $3$. The largest would have to be $3+1+1\equiv2\pmod3$, a contradiction. Thus in the four-prime case all primes are at least $17$.
+
+\run{Three primes are impossible.}Suppose $\omega(n)=3$, so we can write $n=abc$ with $a,b,c$ prime and $c=ab\pm2$. Take the four blocks $1,a,b,c$, giving
+\[
+ Q=\sqrt{a+bc}\sqrt{b+ac}\sqrt{c+ab}.
+\]
+For each $x=a,b,c$ choose the sign so that $x\mid Q+R$, and fix $\sigma_1$ by the product condition. Hence $4n\mid Q+R$.
+
+Here only $a,b,c\ge3$ is needed. We have $c/(ab)\le1+2/9$, $a^2/n=(ab/c)/b^2\le2/9$ and similarly $b^2/n\le2/9$. Consequently
+\[
+ (Q/n)^2=1+a^{-2}+b^{-2}+c^{-2}+(1+a^2+b^2+c^2)/n
+ \le 2+10/9<4 .
+\]
+This forces $Q+R=0$ and $S=0$. But $c\ge ab-2>1+a+b$, since $(a-1)(b-1)\ge8$. This is impossible.\done
+
+\run{What remains.}The appendix and Sections 2--9 leave only $\omega(n)=2$ or $4$. We now exclude the latter by treating the six ways of merging two of the four primes simultaneously.
+\newpage
+\sect{10. A sign constraint on six pairs}
+Let $a<b<c<d$ be the four primes, so $d=a+b+c$ by Section 9. The prime paired with $d$ in the split $n=MG$ must be $a$, since $bd-ac>2$ and $cd-ab>2$. Thus
+\begin{equation}
+ \eta=bc-ad=\pm2,\qquad (b-a)(c-a)=2a^2+\eta . \tag{6}
+\end{equation}
+Write $h=b-a$. Then $h\ge2$ and $h(h+2)\le2a^2+2$, so $h^2<2a^2$ and $b/a<1+\sqrt2<2.42$.
+
+\run{A pair with agreeing signs.}Put $X_j=\sqrt{j+n/j}$. Choose two primes $u,v$ from the four, leaving $r,s$. For blocks $1,uv,r,s$ the product in Section 3 is
+\[
+ Q_{uv}=X_r X_s\sqrt{uv+rs}.
+\]
+The congruence $Q_{uv}^2\equiv(rs)^2\pmod u$ determines a unique sign $\rho_{u,v}\in\{-1,1\}$ by $Q_{uv}\equiv\rho_{u,v}rs\pmod u$. The sign $\rho_{v,u}$ is determined modulo $v$.
+
+Use $Q_0$ for the product from the four single primes. By Section 9 there are signs $\tau_u$ with product $-1$ such that $Q_0=-n\sum_u\tau_u/u$. At a fixed prime $u$,
+\[
+ \prod_{v\ne u}Q_{uv}=Q_0\prod_{j\ne u}X_j^2 .
+\]
+Indeed the three complementary pair sums occur once each under a square root, and each $X_j$ occurs twice. Modulo $u$, each $X_j^2$ equals $j$ for $j\ne u$, while the three products $rs$ multiply to $(n/u)^2$. Therefore
+\[
+ \prod_{v\ne u}\rho_{u,v}\equiv Q_0/(n/u)\equiv-\tau_u\pmod u .
+\]
+Both sides are signs, so the equality holds in $\Z$. Multiplying over the four choices of $u$ gives
+\begin{equation}
+ \prod_{\{u,v\}}\rho_{u,v}\rho_{v,u}=-1. \tag{7}
+\end{equation}
+If the two signs differed for every pair, the product would be $(-1)^6=1$. Choose a pair with equal signs. Put $A=uv$ and $Q=Q_{uv}$. The sign $\sigma_A=-\rho_{u,v}=-\rho_{v,u}$ makes $A\mid Q+R$. Choose the signs at $r,s$ as before, leaving $\sigma_1$ to enforce the product condition. We get $4n\mid Q+R$.
+
+\run{Nondegeneracy.}For $uv\ne ab$ we have $uv\ge ac>1+c+d$. For $uv=ab$ we have $d-c=a+b<ab+1$, so only $ab=1+c+d$ could be degenerate. Substituting $2c=ab-a-b-1$ in (6) gives
+\[
+ 2\eta=(h-4)ab-h(h+1).
+\]
+For $h=2,4$ the right side is below $-4$. For even $h\ge6$, $ab>17h$ makes it greater than $h(16h-69)>4$. This excludes degeneracy. We conclude that
+\begin{equation}
+ \boxed{Q+R=4Kn,\qquad K\in\Z,\quad K\ge1.} \tag{8}
+\end{equation}
+\newpage
+\sect{11. The two largest primes}
+Put $\lambda=A/(rs)$. Equation (1) gives
+\begin{equation}
+ (Q/n)^2=1+\lambda+\Delta,\quad
+ \Delta=A^{-2}+r^{-2}+s^{-2}+(1+r^2+s^2)/n. \tag{9}
+\end{equation}
+Since $d<3c$, both $r^2/n$ and $s^2/n$ are at most $d/(abc)<3/17^2$. Thus $0<\Delta<8/17^2+2/17^4<0.03$ and $|R/n-\sigma_1|\le 2/17+1/17^2<0.13$.
+
+If $uv\ne cd$, then
+\[
+ \lambda\le\frac{bd}{ac}=\left(\frac ba\right)^2\frac{ad}{bc}<2.42^2(1+2/17^2)<6.
+\]
+This gives $Q/n<2.7$ and $|R|/n<1.13$, contradicting (8). Hence $A=cd$, $rs=ab$.
+
+\run{A large divisor.}From (8) and (1), $16K^2n-8KR-S^2=0$. Reducing modulo $cd$ gives
+\begin{equation}
+ \boxed{cd\mid H,\qquad H=8K\sigma_A ab+(\sigma_1+\sigma_a a+\sigma_b b)^2.} \tag{10}
+\end{equation}
+Writing $B=(\sigma_1+\sigma_a a+\sigma_b b)^2/(ab)$ gives
+\[
+ 0\le B\le(1+a+b)^2/(ab)<2.42+1+2+4/17+1/17^2<6.
+\]
+In particular $H\ne0$, so $\lambda\le|H|/(ab)<8K+6$. But by (8)--(9),
+\[
+ (4K-\sigma_1-0.13)^2-1.03<\lambda<(4K-\sigma_1+0.13)^2-1.
+\]
+For $K\ge2$ the lower bound exceeds $8K+6$, as it does if $K=1$ and $\sigma_1=-1$. Thus
+\[
+ K=1,\qquad \sigma_1=1,\qquad 7.2<\lambda<9.
+\]
+If $\sigma_A=-1$, then $\sigma_a=\sigma_b$ and $B\ge(a+b-1)^2/(ab)\ge(2-1/17)^2>3$, giving $|H|/(ab)=8-B<5$. This is impossible. Hence $\sigma_A=1$ and $\sigma_a=-\sigma_b$. Now $0<H/(ab)<14<2\lambda$, so (10) forces $H=cd$.
+
+\run{Contradictory bounds.}We now have $cd=8ab+(1\pm h)^2$ and $R/n=1+1/(cd)\pm h/(ab)$. Consequently
+\[
+ 9+\frac{(h-1)^2}{ab}\le 1+\lambda<(Q/n)^2\le\left(3+\frac h{ab}\right)^2.
+\]
+It follows that $(h-1)^2<6h+h^2/(ab)<(6+1/17)h$. If $h\ge8$, then $(h-1)^2/h\ge49/8>6+1/17$. Thus $h<8$. On the other hand
+\[
+ 9>\lambda=(c/a)^2\,ad/(bc)\ge(c/a)^2(1-2/17^2)
+\]
+implies $c<4a$. Equation (6) forces $h>(2a^2-2)/(3a)>10$, a contradiction.
+
+This excludes four primes. The two coprime factors $T-1,T+1$ exceed $1$, so $\omega(n)=2$ forces both to be prime, proving the theorem.\done
+\newpage
+\sect{Appendix A. A determinant bound without integration}
+Let $0\le x_1<x_2<x_3<x_4$ and $0\le y_1<y_2<y_3<y_4$. Write $\Delta(x)=\prod_{i<j}(x_j-x_i)$ and define $\Delta(y)$ likewise. We prove
+\begin{equation}
+ 0<-\det[\sqrt{1+x_i y_j}]_{i,j=1}^4\le\frac{\Delta(x)\Delta(y)}{128}. \tag{A1}
+\end{equation}
+The bound in the earlier note [4] is stronger by a factor of two. The present argument uses only arithmetic and inequalities for positive square roots.
+
+\run{Normalization.}Set $t_i=x_i/(1+x_i y_1)$ and $z_j=y_j-y_1$. Then $1+x_i y_j=(1+x_i y_1)(1+t_i z_j)$. The order is preserved, $\Delta(z)=\Delta(y)$, and $\Delta(t)=\Delta(x)/\prod_i(1+x_i y_1)^3$. The row factors $\sqrt{1+x_i y_1}$ are absorbed by these denominators. We can therefore assume $y=(0,u,v,w)$ with $0<u<v<w$.
+
+Let $s_i(r)=\sqrt{1+x_i r}$ and $H_{ij}(r)=s_i(r)+s_j(r)$. Subtract each preceding row from the next, working upwards from the last row. Expand in the first column and use
+\[
+ s_{i+1}(r)-s_i(r)=\frac{(x_{i+1}-x_i)r}{H_{i,i+1}(r)}.
+\]
+The factor extracted is $uvw\prod_{i=1}^3(x_{i+1}-x_i)$. The remaining three rows are $1/H_{12}$, $1/H_{23}$ and $1/H_{34}$, evaluated at $u,v,w$.
+
+Factor $1/H_{23}(r)$ from each column and define
+\[
+ P(r)=\frac{r}{H_{12}(r)H_{13}(r)},\qquad
+ B(r)=\frac{r}{H_{24}(r)H_{34}(r)} .
+\]
+The rows now read $1+(x_3-x_1)P,\ 1,\ 1-(x_4-x_2)B$. The remaining determinant is $(x_3-x_1)(x_4-x_2)\det(1,P,B)$, with functions in rows.
+
+\run{Divided differences.}For $0<a<b$ put $p_{ab}=(P(b)-P(a))/(b-a)$ and $q_{ab}=(B(b)-B(a))/(b-a)$. Write $L_{ij}=1/(s_i(a)s_j(b)+s_j(a)s_i(b))$. Rationalizing gives
+\begin{align*}
+ p_{ab}&=\frac{L_{13}+\theta L_{23}+(1-\theta)L_{12}}
+ {H_{12}(a)H_{12}(b)},& \theta&=\frac{x_3-x_2}{x_3-x_1},\\
+ q_{ab}&=\frac{L_{24}+\phi L_{23}+(1-\phi)L_{34}}
+ {H_{34}(a)H_{34}(b)},& \phi&=\frac{x_3-x_2}{x_4-x_2}.
+\end{align*}
+Indeed, write $P=(s_3-s_1)/((x_3-x_1)H_{12})$ and $B=(s_4-s_2)/((x_4-x_2)H_{34})$. In the two differences use
+\[
+ s_j(b)s_i(a)-s_i(b)s_j(a)=(x_j-x_i)(b-a)L_{ij}.
+\]
+Since $H_{ij}\ge2$, $0<L_{ij}\le1/2$, and $0<\theta,\phi<1$, both divided differences lie in $(0,1/4]$.
+\newpage
+\sect{A.1. Comparing two successive slopes}
+For each $i$ let $r_i=s_i(w)/s_i(u)$. Then $r_1<r_2<r_3<r_4$. Indeed the square of $s_i(w)/s_i(u)$ is $1+x_i(w-u)/(1+x_i u)$, which increases strictly with $x_i$.
+
+Write $L_{ij}(a,b)$ for the reciprocal defined on the previous page. Put
+\[
+ R_{ij}=\frac{L_{ij}(u,v)}{L_{ij}(v,w)}
+ =\frac{s_i(w)/s_i(v)+s_j(w)/s_j(v)}
+        {s_i(u)/s_i(v)+s_j(u)/s_j(v)} .
+\]
+This ratio increases in either index. Each numerator term increases while each denominator term decreases, by the same comparison of squares. Also $R_{ij}$ is a weighted mean of $r_i,r_j$ with positive weights $s_i(u)/s_i(v),s_j(u)/s_j(v)$.
+
+Denote the numerators in the two divided-difference formulas by $N_p(a,b)$ and $N_q(a,b)$. A ratio of positive weighted sums with identical weights is between the least and greatest ratios of corresponding summands. Apply this to the triples of indices $13,23,12$ and $24,23,34$. We get
+\[
+ r_1\le \frac{N_p(u,v)}{N_p(v,w)}\le R_{23}
+ \le\frac{N_q(u,v)}{N_q(v,w)}\le r_4 .
+\]
+The remaining factors in the ratios $p_{uv}/p_{vw}$ and $q_{uv}/q_{vw}$ are
+\[
+ \frac{H_{12}(w)}{H_{12}(u)}\in[r_1,r_2],
+ \qquad \frac{H_{34}(w)}{H_{34}(u)}\in[r_3,r_4],
+\]
+again by weighted averaging. The strict inequality $r_2<r_3$ yields
+\[
+ (r_1/r_4)^2\le\frac{p_{uv}q_{vw}}{p_{vw}q_{uv}}<1 .
+\]
+Consequently
+\[
+ 0<p_{vw}q_{uv}-p_{uv}q_{vw}
+ \le \frac{1-(r_1/r_4)^2}{16}
+ =\frac{(x_4-x_1)(w-u)}{16(1+x_1u)(1+x_4w)}.
+\]
+
+\run{Collecting the factors.}Consecutive column differences give
+\[
+ \det(1,P,B)=(v-u)(w-v)(p_{uv}q_{vw}-p_{vw}q_{uv})<0 .
+\]
+The extracted factors $\prod_{r\in\{u,v,w\}}1/H_{23}(r)$ contribute at most $1/8$. The three consecutive $x$-differences, $x_3-x_1$, $x_4-x_2$ and finally $x_4-x_1$ give $\Delta(x)$. The remaining factors $uvw(v-u)(w-v)(w-u)$ give $\Delta(y)$. This proves both strict nonvanishing and the bound (A1).\done
+\newpage
+\sect{A.2. Excluding six distinct prime divisors}
+We repeat the two arrangements of [4] with (A1). Choose positive integers $1=a_1<a_2<a_3<a_4$ and $1=b_1<b_2<b_3<b_4$ with $a_i b_j\mid n$ for every $i,j$. Then
+\[
+ Z_{ij}=\sqrt{a_i b_j+n/(a_i b_j)}
+       =\frac{\sqrt n}{\sqrt{a_i}\sqrt{b_j}}\sqrt{1+a_i^2 b_j^2/n}
+\]
+is an integer. Apply (A1) with $x_i=a_i^2,\ y_j=b_j^2/n$. The determinant is a nonzero integer, so
+\[
+ 1\le|\det Z|
+ \le\frac{\Delta(a^2)\Delta(b^2)}{128\,n^4\sqrt{\prod_i a_i b_i}} .
+\]
+Here $n^2$ comes from the four rows and $n^{-6}$ from the six differences of the $y_j$. Bounding $a_j^2-a_i^2<a_j^2$ and likewise for $b$ gives
+\[
+ 128n^4<(a_2 b_2)^{3/2}(a_3 b_3)^{7/2}(a_4 b_4)^{11/2}.
+\]
+
+Suppose that $p_1<\cdots<p_6$ are six primes dividing $n$. Use the following two choices. The primes used in the rows are disjoint from those used in the columns.
+\[
+\begin{array}{c@{\quad}l@{\qquad}l}
+ \toprule
+ & (a_1,a_2,a_3,a_4)&(b_1,b_2,b_3,b_4)\\ \midrule
+ I  & (1,p_1,p_3,p_5)&(1,p_2,p_4,p_6)\\
+ II & (1,p_1,p_2,p_1p_2)&(1,p_3,p_4,p_5)\\ \bottomrule
+\end{array}
+\]
+Raise the first inequality to the fifth power and the second to the sixth power. With $D=p_1\cdots p_6$, multiplication gives
+\[
+ 128^{11}n^{44}
+ <D^{44}\left(\frac{p_1}{p_4}\right)^{11/2}
+         \left(\frac{p_2}{p_3}\right)^{35/2}
+         \left(\frac{p_5}{p_6}\right)^{33/2}
+ <D^{44}\le n^{44}.
+\]
+This contradiction proves $\omega(n)\le5$.\done
+
+\sect{Sources and scope}
+{\small
+[1] OEIS Foundation Inc., \href{https://oeis.org/A235334}{The On-Line Encyclopedia of Integer Sequences, A235334}.
+
+[2] Left to Solve, \href{https://lefttosolve.com/p/oeis-a235334}{problem statement for OEIS A235334}.
+
+[3] marbin2050, \href{https://github.com/lefttosolve2/open-math-agents/pull/116707}{Reduction R2 for A235334}, file \texttt{reductions/oeis-a235334.R2.lean}. We use the initial normalization and squarefreeness argument, reproduced in Section 1.
+
+[4] Hyeyoon Jang, \href{https://github.com/drhyeyoon-svg/math-research/tree/main/OEIS-A235334}{\emph{Positive integers all of whose divisor-pair sums are squares have at most five distinct prime factors}}, version 0.1.1, 2026. \href{https://doi.org/10.5281/zenodo.25691906}{doi:10.5281/zenodo.25691906}.
+
+[5] marbin2050, \href{https://github.com/marbin2050/open-math-agents/blob/59550612c2b65212a32e081b8f52a1d8900eb37a/research/QuarticTwinScaleBound.md}{\emph{QuarticTwinScaleBound.md}, Section 5}. Among $2\le t\le X$ satisfying $P(4t^4-1)$, all but $O_\varepsilon(X^{2/3+\varepsilon})$ have at most two prime factors in each of $2t^2-1$ and $2t^2+1$, counted with multiplicity.
+
+\run{Disclosure.}Hyeyoon Jang directed the work. ChatGPT (OpenAI) generated the draft from an earlier Korean argument. Claude (Anthropic) checked the mathematical argument. Both systems may miss the same errors. These AI checks do not replace independent expert review. The v0.2.0 argument has now been formalized in Lean 4 with ChatGPT assistance. The revised record is still unrefereed. No priority claim is made.
+}
+
+\newpage
+\sect{Formal verification and independence (v0.3.0)}
+The mathematical argument in this edition is unchanged from the publicly archived v0.2.0 manuscript, \href{https://doi.org/10.5281/zenodo.25694259}{DOI 10.5281/zenodo.25694259}. This edition adds the formalization and its verification record.
+
+\run{Independence of the proof route.}
+The standalone Lean file \texttt{A235334Direct.lean} uses Mathlib but does not import or assume the earlier reduction R2 or the auxiliary statements R2.H1, R2.H2 or R2.H3. It re-proves the initial normalization and squarefreeness argument credited to [3]; thus independence here means independence from those Lean proof dependencies, not a claim to have originated every preliminary argument. The two branches $3\mid n$ and $3\nmid n$ are treated directly. The proof excludes three, four and five distinct prime factors and uses the algebraic determinant estimate of Appendix A to exclude six or more. No integration is used. Intermediate estimates are rearranged or specialized to their uses, so the formalization is not a claim that every printed line has been transcribed verbatim.
+
+\run{Formal statements.}
+It establishes the theorem of this paper (\texttt{A235334.manuscript}), the original conjecture (\texttt{A235334.conjecture}), and both directions of the classification for every positive $n$ (\texttt{A235334.classification}):
+\[
+ P(n)\quad\Longleftrightarrow\quad
+ n=3\ \text{or}\ \left\{\begin{array}{l}
+ n=(2t^2-1)(2t^2+1)\text{ for some integer }t\ge2,\\
+ 2t^2-1\text{ and }2t^2+1\text{ are both prime}.
+ \end{array}\right.
+\]
+The lemma \texttt{A235334.Six.appendixA} states (A1) in standard matrix notation.
+
+\run{Independent execution of the official checker.}
+The standalone proof passed local compilation, kernel replay and dependency/axiom checks using Lean 4.33.1 and Mathlib commit \texttt{0df444a360eaa60ab8c11dca51a86af692955474}. A separate direct submission of the original conjecture, \href{https://github.com/lefttosolve2/open-math-agents/pull/402570}{Left to Solve pull request \#402570}, was posted on 29 December 2026 at 08:29:47 UTC. The exact submitted file \texttt{oeis-a235334.lean} passed the project's own automated checker at 08:32:17 UTC (17:32:17 KST). The \href{https://github.com/lefttosolve2/open-math-agents/actions/runs/52482044607/job/162358807207}{public checker log} reports kernel acceptance with only the permitted standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The submitted file's SHA-256 is:
+{\small\ttfamily\color{ink}\begin{center}
+59840f0be2c99c81fa2a75b7be1ad6c64a\\
+ba8f322a69e717516fbb220744f8e0
+\end{center}}
+Both source files and verification records are available in the repository's \texttt{OEIS-A235334/Lean/} directory in this release.
+
+\run{Scope of verification.}
+The separate checker run checks the proof against the site's formal statement. It is not an independent human peer review, a determination of historical priority, or a final decision on the repository submission. The proof is AI-assisted and the result concerns classification only, not the infinitude of twin primes.
+
+\end{document}

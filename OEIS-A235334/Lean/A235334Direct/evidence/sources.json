@@ -1,0 +1,12 @@
+{
+  "manuscript": {
+    "url": "https://github.com/drhyeyoon-svg/math-research/blob/v0.2.0/OEIS-A235334/A235334-elementary-review-en.tex",
+    "git_blob": "bdeea8163d06216a41b5a85727ac737ffe697854",
+    "sha256": "1ab019ee2562eb301198e5702b2757851074236477ba76af267aedec9378340f"
+  },
+  "statement": {
+    "url": "https://github.com/lefttosolve2/open-math-agents/blob/76b58ca7ded7f611cdff1213ba2e64c1594538fe/statements/oeis-a235334.lean",
+    "git_blob": "32d17c25249dd937b0095d3c7b3f06daf1cb765d",
+    "sha256": "23d0504bdb793c681e08b6ccf8cc555f492f3e79d7563d0e7e8c94744e0a82f9"
+  }
+}

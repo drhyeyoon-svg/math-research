@@ -29,3 +29,7 @@ BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR P
 NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
 DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+## Lean formalization (v0.3.0)
+
+The Lean source files (`*.lean`) under `Lean/` are licensed under Apache License 2.0. See [Lean/LICENSE](Lean/LICENSE) and [Lean/NOTICE](Lean/NOTICE). The Python verification script remains MIT-licensed; the authored prose and paper remain CC BY 4.0. Third-party dependencies retain their own licences.

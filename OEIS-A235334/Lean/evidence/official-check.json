@@ -1,0 +1,14 @@
+{
+  "pr": "https://github.com/lefttosolve2/open-math-agents/pull/402570",
+  "submitted_by": "drhyeyoon-svg",
+  "submitted_at_utc": "2026-12-29T08:29:47Z",
+  "checker_accepted_at_utc": "2026-12-29T08:32:17.7514605Z",
+  "checker_job": "https://github.com/lefttosolve2/open-math-agents/actions/runs/52482044607/job/162358807207",
+  "checker_result": "accepted",
+  "checker_log_excerpt": "accepted - kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+  "head_commit": "f9a8e4d9630a3e6e6a06593759917fadd809e8cf",
+  "git_blob": "3ecc851af17fe56ad37d64b72b90d857672cce55",
+  "submitted_file": "proofs/oeis-a235334.lean",
+  "submitted_sha256": "59840f0be2c99c81fa2a75b7be1ad6c64aba8f322a69e717516fbb220744f8e0",
+  "note": "Public checker acceptance of the submitted revision; not a human peer review, novelty determination, or guarantee of merge."
+}

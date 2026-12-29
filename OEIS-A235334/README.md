@@ -1,22 +1,28 @@
-# OEIS A235334 — proof candidate for the full conjecture
+# OEIS A235334 — direct Lean 4 proof of the full conjecture
 
 [![DOI](https://zenodo.org/badge/github/1513746203.svg)](https://doi.org/10.5281/zenodo.25691905)
 
-**원래 추측 전체에 대한 증명 후보(미심사)** · 28 December 2026
+**원래 추측 전체의 독립 직접증명 — Lean 커널 검증 완료(미심사)** · v0.3.0 · 29 December 2026
 
 For a positive integer $n$, let $P(n)$ mean that every positive factor pair of $n$ has a square sum.
-The [English manuscript](A235334-elementary-review-en.pdf) proposes that every $n>3$ satisfying $P(n)$
+The [English manuscript (v0.2.0)](A235334-elementary-review-en.pdf) proposed that every $n>3$ satisfying $P(n)$
 equals $(2t^2-1)(2t^2+1)$ for an integer $t\ge2$ with both factors prime.
 The converse follows from the two factor pairs. The argument treats multiples of 3 directly
 and uses an algebraic determinant estimate in Appendix A. It does not address infinitude.
 
 Hyeyoon Jang directed the work. ChatGPT generated the draft and Claude checked the mathematical argument.
-AI checks cannot replace independent expert review. The manuscript awaits peer review and Lean verification.
+AI checks cannot replace independent expert review. The proof now has a Lean 4 formalization and a separate public automated checker acceptance. It awaits human peer review.
 
-**Status.** This proof candidate awaits independent review. No priority claim is made.
-On 28 December 2026, the [problem page](https://lefttosolve.com/p/oeis-a235334) listed A235334
-as open. Unpublished or unindexed work may exist. The argument does not use the
-quartic lemmas R2.H1 and R2.H2 of the existing reduction. If you find an error or earlier work, please open an issue.
+## v0.3.0 — Direct proof and formal verification
+
+- [Revised English paper (PDF)](A235334-direct-verified-en.pdf) and [LaTeX source](A235334-direct-verified-en.tex): the mathematical argument of v0.2.0, unchanged, with a new section on formal verification and independence.
+- [Standalone Lean project and reproducibility evidence](Lean/README.md): no imports or assumptions of R2, H1, H2 or H3. The known normalization and squarefreeness argument is reproduced directly and credited to earlier work. The local branches and all exclusions use the proof route of the elementary manuscript, including the algebraic determinant bound.
+- [Original conjecture submission, PR #402570](https://github.com/lefttosolve2/open-math-agents/pull/402570): 29 December 2026, 08:29:47 UTC.
+- [Public automated checker](https://github.com/lefttosolve2/open-math-agents/actions/runs/52482044607/job/162358807207): accepted by Lean's kernel, 29 December 2026, 08:32:17 UTC (17:32:17 KST). Permitted axioms only.
+- [Exact submitted source](Lean/proofs/oeis-a235334.lean), SHA-256 `59840f0be2c99c81fa2a75b7be1ad6c64aba8f322a69e717516fbb220744f8e0`.
+- [Verification record](Lean/evidence/official-check.json).
+
+**Status.** The submitted formal proof passed the project's automated kernel checker. This is not an independent human peer review, a historical priority determination, or a final decision on the submission. No priority claim is made. The theorem is about classification; it does not assert infinitude. The archived v0.2.0 and v0.1.1 papers are preserved without changes. Corrections and earlier references are welcome via Issues.
 
 **How to cite the full proof candidate (v0.2.0).** Hyeyoon Jang, *OEIS A235334: A proof candidate that every term
 n > 3 is a product of twin primes*, version 0.2.0, Zenodo, 2026.
@@ -139,6 +145,8 @@ prime factors in total for every term.
 | `verify/check_inequality.py` | Random test of the upper bound in the key inequality and of $\det Z\ne0$ (the integrality step is not tested) |
 | `computation/a235334_check.c` | Exhaustive check for $t\le10^7$ |
 | `computation/RESULTS.md` | What that check found |
+| `A235334-direct-verified-en.pdf`, `A235334-direct-verified-en.tex` | v0.3.0 paper with formal verification record |
+| `Lean/` | Standalone Lean proof, exact PR submission and verification evidence |
 | `LICENSE.md` | Licences for text and code |
 
 Run the checks with `pip install sympy mpmath`, then
@@ -147,5 +155,5 @@ Run the checks with `pip install sympy mpmath`, then
 ---
 
 **한국어 요약**  기존 v0.1.1은 서로 다른 소인수가 최대 5개라는 부분 결과를 다룬다.
-이번 원고는 3개, 4개, 5개인 경우를 각각 배제하여 원래 추측 전체의 증명을 제안한다.
-두 원고 모두 전문가 심사와 Lean 검증을 받지 않았다. 오류나 선행 연구를 아시면 Issue로 알려 주세요.
+v0.2.0 원고는 3개, 4개, 5개인 경우를 각각 배제하여 원래 추측 전체의 증명을 제안했다.
+v0.3.0은 기존 H1·H2·R2 증명 파일에 의존하지 않는 직접 Lean 형식증명과 공식 자동 검사 통과 기록을 제공한다. 전문가 심사 및 사이트의 최종 판정과는 구별된다. 오류나 선행 연구를 아시면 Issue로 알려 주세요.

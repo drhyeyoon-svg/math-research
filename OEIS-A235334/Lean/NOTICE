@@ -1,0 +1,7 @@
+OEIS A235334 direct formalization
+Copyright (c) 2026 Hyeyoon Jang
+
+Formalized with AI assistance (ChatGPT, OpenAI).
+The mathematical argument is based on the author's v0.2.0 manuscript (DOI 10.5281/zenodo.25694259), which credits the known normalization and squarefreeness argument to earlier work in Left to Solve reduction R2. No external H1, H2, H3 or R2 proof is imported or bundled here.
+
+The Lean source files are distributed under Apache License 2.0; see LICENSE. The standalone verification script is MIT under ../LICENSE.md. Mathlib and the Left to Solve statement/checker are separate upstream projects, subject to their respective licenses.

@@ -1,0 +1,2 @@
+{"file": "proofs/oeis-a235334.lean", "type": "proof", "problem": "oeis-a235334", "ok": true, "kind": "open", "polarity": "proof", "theorem": "OMA.solution", "imports": "OMAStatements.S_oeis_a235334", "errors": [], "target": "type_of% @OMA.S_oeis_a235334.main", "decl": "OMA.S_oeis_a235334.main", "prerequisite": "statements/oeis-a235334.lean"}
+check times: lint=1.02 prepare=0.17 stage=6.85 build=16.21 lean=211.18 audit=0.16 total=235.61

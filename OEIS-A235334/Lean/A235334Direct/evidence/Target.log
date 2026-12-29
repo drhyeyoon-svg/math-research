@@ -1,0 +1,12 @@
+A235334.manuscript (n : ℕ) (hn : 3 < n) (hP : ∀ (a b : ℕ), 0 < a → 0 < b → a * b = n → IsSquare (a + b)) :
+  ∃ t, 2 ≤ t ∧ n = (2 * t ^ 2 - 1) * (2 * t ^ 2 + 1) ∧ Nat.Prime (2 * t ^ 2 - 1) ∧ Nat.Prime (2 * t ^ 2 + 1)
+A235334.conjecture (n : ℕ) :
+  3 < n →
+    (∀ (a b : ℕ), 0 < a → 0 < b → a * b = n → IsSquare (a + b)) →
+      (∃ p, Nat.Prime p ∧ Nat.Prime (p + 2) ∧ n = p * (p + 2)) ∧ IsSquare (n + 1)
+A235334.classification (n : ℕ) (hn : 0 < n) :
+  (∀ (a b : ℕ), 0 < a → 0 < b → a * b = n → IsSquare (a + b)) ↔
+    n = 3 ∨ ∃ t, 2 ≤ t ∧ n = (2 * t ^ 2 - 1) * (2 * t ^ 2 + 1) ∧ Nat.Prime (2 * t ^ 2 - 1) ∧ Nat.Prime (2 * t ^ 2 + 1)
+A235334.Six.appendixA (x y : Fin 4 → ℝ) (hx : 0 ≤ x 0) (hy : 0 ≤ y 0) (hX : StrictMono x) (hY : StrictMono y) :
+  have M := Matrix.of fun i j => √(1 + x i * y j);
+  0 < -M.det ∧ -M.det ≤ A235334.Six.vd (x 0) (x 1) (x 2) (x 3) * A235334.Six.vd (y 0) (y 1) (y 2) (y 3) / 128

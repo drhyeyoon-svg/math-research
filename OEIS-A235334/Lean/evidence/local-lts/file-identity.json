@@ -1,0 +1,36 @@
+{
+  "issue": "https://github.com/lefttosolve2/open-math-agents/issues/391538",
+  "scope": "private, local verification only",
+  "release": {
+    "release": "2026-12-27T17:57:00Z",
+    "url": "https://github.com/drhyeyoon-svg/math-research/releases/tag/v0.2.0",
+    "tag": {
+      "sha": "6cb8212c7c7bb835d6c92102162da68d537aedf7",
+      "type": "tag",
+      "url": "https://api.github.com/repos/drhyeyoon-svg/math-research/git/tags/6cb8212c7c7bb835d6c92102162da68d537aedf7"
+    },
+    "commit": {
+      "sha": "a2d5fdc2df16dc9d5326cd157a1dfe459a004277",
+      "type": "commit",
+      "url": "https://api.github.com/repos/drhyeyoon-svg/math-research/git/commits/a2d5fdc2df16dc9d5326cd157a1dfe459a004277"
+    },
+    "verified": true,
+    "tagged": "2026-12-27T17:56:31Z"
+  },
+  "standalone": {
+    "path": "A235334Direct/A235334Direct.lean",
+    "size": 231532,
+    "sha256": "f110e6492ed57b8cd95afcc75744ed3c15c6dfcece93745a6f89a4a6495ea7b2"
+  },
+  "submission": {
+    "path": "proofs/oeis-a235334.lean",
+    "size": 230685,
+    "sha256": "59840f0be2c99c81fa2a75b7be1ad6c64aba8f322a69e717516fbb220744f8e0",
+    "gitBlob": "3ecc851af17fe56ad37d64b72b90d857672cce55"
+  },
+  "common_body_sha256": "af9de62ce9e8c4e6a452a9947a1d353a08a8bda4fccc7957fba918030c0374d6",
+  "checker_commit": "79a4a531afe268fb9e59b1aebb0516aacc660152",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "lean": "4.33.1"
+}

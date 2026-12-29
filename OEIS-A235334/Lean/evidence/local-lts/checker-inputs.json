@@ -1,0 +1,20 @@
+{
+  "repo": "lefttosolve2/open-math-agents",
+  "pin": "79a4a531afe268fb9e59b1aebb0516aacc660152",
+  "blobs": {
+    "data/catalog.json": "8c07a2cf0beeaee673137036dd7822093e83c106",
+    "data/cs_lean.json": "166c1f802f688a50491e8faa572ca1fe9a45a8f4",
+    "data/extra.json": "d085cd123b6e5cd14cfff0bd848d0c394728a48b",
+    "data/extra2.json": "2230fadbf960812123b1380c1cf5fe00245440d1",
+    "data/placeholders.json": "472e3dbffd748bf8a7c9a7b115bae2c4691117c9",
+    "data/twins.json": "ab1a432733b10afe22170d54e94ab285bc512681",
+    "tools/check.sh": "d399e72ec239fd59ca92b7bc720d42580d471c12",
+    "tools/large_proofs.txt": "8ba1c855e92726c9a788158d2571b5ad2ac40a51",
+    "tools/lint.py": "0b4b429aaa70dccf629d6c7b668659c8b2b2b995",
+    "tools/oma_audit.lean": "9015b86e89b0de2725b18088f46a3bdc330b3a7b",
+    "tools/oma_guard.lean": "b706f59bb5a3532a0bbff16dc0ca4003d4095aa2",
+    "tools/oma_stage.lean": "e0e6064c6c70e6e184a9186571a4a4131bfc128b",
+    "tools/proof_checkout.py": "e19ae45a4c1cd649b27687cc924c7e394876269c",
+    "statements/oeis-a235334.lean": "32d17c25249dd937b0095d3c7b3f06daf1cb765d"
+  }
+}
